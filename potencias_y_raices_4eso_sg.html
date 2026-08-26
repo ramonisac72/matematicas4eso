@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio San Gabriel • Tema 2: Potencias y Raíces (4º ESO)</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6.4.0 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- KaTeX CSS & JS (Instant & Fail-safe rendering for inline/block math) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <!-- MathJax v3 Configuration & CDN Fallback -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #0f172a; }
+        .font-mono-math { font-family: 'Fira Code', monospace; }
+        .tab-btn.active {
+            border-bottom-color: #0284c7;
+            color: #0284c7;
+            background-color: #f0f9ff;
+            font-weight: 700;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- HEADER STICKY -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Branding -->
+                <div class="flex items-center space-x-3">
+                    <a href="index.html" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-sky-700 px-3 py-1.5 rounded-lg border border-slate-300 transition text-sm font-semibold">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="hidden sm:inline">Inicio</span>
+                    </a>
+                    <div class="h-5 w-px bg-slate-300 hidden sm:block"></div>
+                    <div class="flex flex-col">
+                        <span class="text-xs font-bold tracking-wider text-sky-600 uppercase">Colegio San Gabriel</span>
+                        <span class="text-sm font-extrabold text-slate-900">Matemáticas 4º ESO</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center space-x-1 overflow-x-auto py-2">
+                    <button onclick="switchTab('potencias')" id="tab-btn-potencias" class="tab-btn active px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-superscript"></i> Potencias
+                    </button>
+                    <button onclick="switchTab('radicales')" id="tab-btn-radicales" class="tab-btn px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-square-root-variable"></i> Radicales
+                    </button>
+                    <button onclick="switchTab('racionalizacion')" id="tab-btn-racionalizacion" class="tab-btn px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-divide"></i> Racionalización
+                    </button>
+                    <button onclick="switchTab('notacion')" id="tab-btn-notacion" class="tab-btn px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-atom"></i> Notación Científica
+                    </button>
+                    <button onclick="switchTab('logaritmos')" id="tab-btn-logaritmos" class="tab-btn px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-line"></i> Logaritmos
+                    </button>
+                    <button onclick="switchTab('ejercicios')" id="tab-btn-ejercicios" class="tab-btn px-3 py-2 text-xs font-semibold text-slate-600 hover:text-sky-600 rounded-t-lg transition border-b-2 border-transparent flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i> Ejercicios
+                    </button>
+                    <button onclick="switchTab('test')" id="tab-btn-test" class="px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition flex items-center gap-1.5 ml-2">
+                        <i class="fa-solid fa-clipboard-check"></i> Test Autoevaluación
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-slate-900 p-2 rounded-lg bg-slate-100 border border-slate-200">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-md">
+            <button onclick="switchTab('potencias'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-sky-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-superscript text-sky-600"></i> Potencias de Exponente Entero y Racional
+            </button>
+            <button onclick="switchTab('radicales'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-emerald-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-square-root-variable text-emerald-600"></i> Radicales y Operaciones
+            </button>
+            <button onclick="switchTab('racionalizacion'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-purple-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-divide text-purple-600"></i> Racionalización de Denominadores
+            </button>
+            <button onclick="switchTab('notacion'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-amber-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-atom text-amber-600"></i> Notación Científica
+            </button>
+            <button onclick="switchTab('logaritmos'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-rose-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-chart-line text-rose-600"></i> Logaritmos y Propiedades
+            </button>
+            <button onclick="switchTab('ejercicios'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-slate-700 hover:bg-cyan-50 rounded-md flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-pen-to-square text-cyan-600"></i> Batería de Ejercicios
+            </button>
+            <button onclick="switchTab('test'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-md flex items-center gap-2 border border-emerald-200">
+                <i class="fa-solid fa-clipboard-check"></i> Test de Autoevaluación
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="bg-slate-50 border-b border-slate-200 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 bg-sky-100 border border-sky-300 text-sky-800 px-3 py-1 rounded-full text-xs font-bold">
+                    <i class="fa-solid fa-book-open"></i> TEMA 2 • MATEMÁTICAS ACADÉMICAS 4º ESO
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                    Potencias, Radicales y <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-emerald-600 to-purple-600">Logaritmos</span>
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Plataforma educativa e interactiva adaptada al currículo del Colegio San Gabriel. Domina las leyes de exponentes, simplificación de radicales, racionalización, notación científica y la función logarítmica con simuladores dinámicos.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-circle-check text-sky-600"></i> Notación LaTeX Rigurosa
+                    </span>
+                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-laptop-code text-emerald-600"></i> Simuladores HTML5 Canvas
+                    </span>
+                    <span class="bg-white border border-slate-200 text-slate-700 px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1 shadow-sm">
+                        <i class="fa-solid fa-list-check text-purple-600"></i> 50 Ejercicios Resueltos
+                    </span>
+                </div>
+            </div>
+
+            <!-- Key Formulas Summary Card -->
+            <div class="lg:col-span-5">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                        <h3 class="text-xs font-bold text-sky-700 uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-bookmark"></i> Fórmulas Imprescindibles
+                        </h3>
+                        <span class="text-xs font-medium text-slate-500">Resumen Rápido</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="bg-sky-50/60 p-3 rounded-xl border border-sky-100">
+                            <span class="text-slate-600 block font-bold mb-1">Exponente Negativo</span>
+                            <div class="text-sky-800 text-sm font-semibold">$a^{-n} = \frac{1}{a^n}$</div>
+                        </div>
+                        <div class="bg-emerald-50/60 p-3 rounded-xl border border-emerald-100">
+                            <span class="text-slate-600 block font-bold mb-1">Exponente Racional</span>
+                            <div class="text-emerald-800 text-sm font-semibold">$\sqrt[b]{x^a} = x^{\frac{a}{b}}$</div>
+                        </div>
+                        <div class="bg-purple-50/60 p-3 rounded-xl border border-purple-100">
+                            <span class="text-slate-600 block font-bold mb-1">Conjugado Binomio</span>
+                            <div class="text-purple-800 text-sm font-semibold">$(a+\sqrt{b})(a-\sqrt{b}) = a^2 - b$</div>
+                        </div>
+                        <div class="bg-amber-50/60 p-3 rounded-xl border border-amber-100">
+                            <span class="text-slate-600 block font-bold mb-1">Definición Logaritmo</span>
+                            <div class="text-amber-800 text-sm font-semibold">$\log_a m = z \iff a^z = m$</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================================================================== -->
+        <!-- TAB 1: POTENCIAS DE EXPONENTE ENTERO Y RACIONAL -->
+        <!-- ==================================================================== -->
+        <section id="section-potencias" class="tab-content space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 border border-sky-300 flex items-center justify-center text-sky-700 font-bold text-xl">
+                        <i class="fa-solid fa-superscript"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">1. Potencias de Exponente Entero y Racional</h2>
+                        <p class="text-sm text-slate-500">Ficha 1 y Ficha 2: Repaso de leyes fundamentales de exponentes, potencias de base racional y fracciones</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <h3 class="text-sky-700 font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-list-ol"></i> Propiedades Fundamentales
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li>• <strong>Producto misma base:</strong> $a^m \cdot a^n = a^{m+n}$</li>
+                            <li>• <strong>Cociente misma base:</strong> $\frac{a^m}{a^n} = a^{m-n}$</li>
+                            <li>• <strong>Potencia de una potencia:</strong> $(a^m)^n = a^{m \cdot n}$</li>
+                            <li>• <strong>Producto mismo exponente:</strong> $a^m \cdot b^m = (a \cdot b)^m$</li>
+                            <li>• <strong>Cociente mismo exponente:</strong> $\frac{a^m}{b^m} = \left(\frac{a}{b}\right)^m$</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <h3 class="text-emerald-700 font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Reglas de Signos y Cero
+                        </h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li>• $a^0 = 1 \quad (a \neq 0)$</li>
+                            <li>• $(-a)^{\text{par}} = a^{\text{par}} > 0$ (Resultado positivo)</li>
+                            <li>• $(-a)^{\text{impar}} = -a^{\text{impar}} < 0$ (Conserva signo negativo)</li>
+                            <li>• Base fraccionaria negativa: $\left(-\frac{b}{c}\right)^{-m} = \left(-\frac{c}{b}\right)^m$</li>
+                            <li>• Factor común de potencias: $2^{19} + 2^{20} = 2^{19}(1+2) = 3 \cdot 2^{19}$</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 1.1: CALCULADORA PASO A PASO DE POTENCIAS -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-bold text-sky-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Herramienta Interactiva 1: Operador y Simplificador de Potencias
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Introduce la base y los exponentes para simplificar expresiones exponenciales paso a paso.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Base ($a$):</label>
+                            <input type="number" id="pot-base" value="2" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Exponente 1 ($m$):</label>
+                            <input type="number" id="pot-exp1" value="5" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Exponente 2 ($n$):</label>
+                            <input type="number" id="pot-exp2" value="-3" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button onclick="calcPotencia('producto')" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Multiplicar $a^m \cdot a^n$
+                        </button>
+                        <button onclick="calcPotencia('cociente')" class="bg-sky-700 hover:bg-sky-800 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Dividir $\frac{a^m}{a^n}$
+                        </button>
+                        <button onclick="calcPotencia('potencia')" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Potencia $(a^m)^n$
+                        </button>
+                    </div>
+
+                    <div id="pot-result" class="bg-white border border-sky-200 p-4 rounded-xl text-sm font-mono-math text-slate-900 shadow-sm">
+                        Presiona un botón para calcular...
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 1.2: VISUALIZADOR DE CRECIMIENTO EXPONENCIAL EN CANVAS -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-emerald-800 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line"></i> Herramienta Interactiva 2: Visualizador de Crecimiento Exponencial $y = a^x$
+                            </h3>
+                            <p class="text-xs text-slate-500">Observa el comportamiento gráfico para bases $a > 1$ y $0 < a < 1$.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-slate-700">Base $a$:</label>
+                                <input type="range" id="exp-base-slider" min="0.2" max="4.0" step="0.1" value="2.0" class="w-28 accent-emerald-600" oninput="drawExponentialGraph()">
+                                <span id="exp-base-val" class="text-xs font-mono text-emerald-700 font-bold">2.0</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom:</label>
+                                <input type="range" id="exp-zoom-slider" min="0.5" max="3.0" step="0.1" value="1.0" class="w-24 accent-sky-600" oninput="drawExponentialGraph()">
+                                <span id="exp-zoom-val" class="text-xs font-mono text-sky-700 font-bold">1.0x</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full h-64 bg-slate-900 rounded-xl border border-slate-700 relative overflow-hidden shadow-inner">
+                        <canvas id="exponentialCanvas" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 2: RADICALES Y OPERACIONES -->
+        <!-- ==================================================================== -->
+        <section id="section-radicales" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 font-bold text-xl">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">2. Radicales y Operaciones</h2>
+                        <p class="text-sm text-slate-500">Ficha 2: Extracción/introducción de factores, reducción a índice común y suma de radicales semejantes</p>
+                    </div>
+                </div>
+
+                <!-- TEORIA DE RADICALES -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <h3 class="text-emerald-700 font-bold text-sm mb-2"><i class="fa-solid fa-arrow-up-from-bracket"></i> Extracción de Factores</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Si el exponente de un factor dentro del radical es mayor o igual que el índice $n$, dividimos el exponente entre el índice:
+                            $$\sqrt[n]{a^k} \implies \text{Sale } a^{\lfloor k/n \rfloor}, \text{ Queda } a^{k \pmod n}$$
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <h3 class="text-sky-700 font-bold text-sm mb-2"><i class="fa-solid fa-layer-group"></i> Reducción a Índice Común</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Para multiplicar o dividir radicales de distinto índice ($\sqrt[n]{a}$ y $\sqrt[m]{b}$), hallamos el $\text{m.c.m.}(n, m)$ y elevamos los radicandos convenientemente.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <h3 class="text-purple-700 font-bold text-sm mb-2"><i class="fa-solid fa-plus-minus"></i> Suma de Radicales Semejantes</h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Solo se pueden sumar o restar radicales que tengan el <strong>mismo índice y el mismo radicando</strong>:
+                            $$3\sqrt{18} - 5\sqrt{50} = 9\sqrt{2} - 25\sqrt{2} = -16\sqrt{2}$$
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 2.1: SIMPLIFICADOR Y EXTRACTOR DE FACTORES -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-bold text-emerald-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Herramienta Interactiva 1: Extractor e Introductor de Factores paso a paso
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Ingresa un número para desglosarlo en factores primos y extraer los cuadrados o cubos perfectos del radical.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Índice de la Raíz ($n$):</label>
+                            <select id="rad-index" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                                <option value="2">2 (Raíz Cuadrada)</option>
+                                <option value="3">3 (Raíz Cúbica)</option>
+                                <option value="4">4 (Raíz Cuarta)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Radicando Entero ($N$):</label>
+                            <input type="number" id="rad-num" value="2160" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <button onclick="calcExtractFactors()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                        Extraer Factores Paso a Paso
+                    </button>
+
+                    <div id="rad-result" class="mt-4 bg-white border border-emerald-200 p-4 rounded-xl text-sm font-mono-math text-slate-900 shadow-sm">
+                        Haz clic en el botón para procesar...
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 2.2: ESPIRAL DE TEODORO Y REPRESENTACIÓN GEOMÉTRICA DE RADICALES -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-sky-800 flex items-center gap-2">
+                                <i class="fa-solid fa-compass-drafting"></i> Herramienta Interactiva 2: Representación Geométrica de Radicales (Espiral de Teodoro)
+                            </h3>
+                            <p class="text-xs text-slate-500">Construcción mediante triángulos rectángulos sucesivos aplicando el Teorema de Pitágoras ($\sqrt{1}, \sqrt{2}, \sqrt{3}, \dots$).</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-700">Número de pasos ($k$):</label>
+                            <input type="range" id="teodoro-steps" min="1" max="12" step="1" value="6" class="w-28 accent-sky-600" oninput="drawTeodoroSpiral()">
+                            <span id="teodoro-steps-val" class="text-xs font-mono text-sky-700 font-bold">6 ($\sqrt{7}$)</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-72 bg-slate-900 rounded-xl border border-slate-700 relative overflow-hidden shadow-inner">
+                        <canvas id="teodoroCanvas" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 3: RACIONALIZACIÓN DE DENOMINADORES -->
+        <!-- ==================================================================== -->
+        <section id="section-racionalizacion" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 border border-purple-300 flex items-center justify-center text-purple-700 font-bold text-xl">
+                        <i class="fa-solid fa-divide"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">3. Racionalización de Denominadores</h2>
+                        <p class="text-sm text-slate-500">Ficha 3: Eliminación de radicales del denominador mediante multiplicantes adecuados</p>
+                    </div>
+                </div>
+
+                <!-- EXPLICACION Y CASOS DE RACIONALIZACION -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl border-t-4 border-t-sky-500">
+                        <span class="text-xs font-bold text-sky-700 uppercase tracking-wider block mb-1">CASO I</span>
+                        <h3 class="text-slate-900 font-bold text-base mb-2">Raíz Cuadrada Única</h3>
+                        <p class="text-xs text-slate-600 mb-3">En el denominador hay una raíz cuadrada monomia $\sqrt{b}$.</p>
+                        <div class="bg-white p-2.5 rounded-lg text-xs font-mono-math text-sky-900 border border-slate-200">
+                            $$\frac{A}{\sqrt{b}} = \frac{A \cdot \sqrt{b}}{\sqrt{b} \cdot \sqrt{b}} = \frac{A\sqrt{b}}{b}$$
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl border-t-4 border-t-emerald-500">
+                        <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-1">CASO II</span>
+                        <h3 class="text-slate-900 font-bold text-base mb-2">Raíz de Índice $n$</h3>
+                        <p class="text-xs text-slate-600 mb-3">El denominador contiene $\sqrt[n]{b^k}$ con $k < n$.</p>
+                        <div class="bg-white p-2.5 rounded-lg text-xs font-mono-math text-emerald-900 border border-slate-200">
+                            $$\frac{A}{\sqrt[n]{b^k}} = \frac{A \cdot \sqrt[n]{b^{n-k}}}{\sqrt[n]{b^k} \cdot \sqrt[n]{b^{n-k}}} = \frac{A\sqrt[n]{b^{n-k}}}{b}$$
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl border-t-4 border-t-purple-500">
+                        <span class="text-xs font-bold text-purple-700 uppercase tracking-wider block mb-1">CASO III</span>
+                        <h3 class="text-slate-900 font-bold text-base mb-2">Binomio con Raíces (Conjugado)</h3>
+                        <p class="text-xs text-slate-600 mb-3">El denominador es de la forma $\sqrt{a} \pm \sqrt{b}$. Se multiplica por el conjugado.</p>
+                        <div class="bg-white p-2.5 rounded-lg text-xs font-mono-math text-purple-900 border border-slate-200">
+                            $$\frac{A}{\sqrt{a}+\sqrt{b}} = \frac{A(\sqrt{a}-\sqrt{b})}{a-b}$$
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 3.1: RACIONALIZADOR PASO A PASO -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-gears"></i> Herramienta Interactiva 1: Racionalizador Paso a Paso
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Selecciona el tipo de fracción y observa el desarrollo algebraico formal en LaTeX.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Racionalización:</label>
+                            <select id="rac-type" onchange="updateRacInputs()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-500">
+                                <option value="monomio">Caso I: Monomio $\frac{A}{\sqrt{b}}$</option>
+                                <option value="indice_n">Caso II: Índice $n$ $\frac{A}{\sqrt[n]{b^k}}$</option>
+                                <option value="conjugado">Caso III: Conjugado $\frac{A}{\sqrt{a} + \sqrt{b}}$</option>
+                            </select>
+                        </div>
+                        <div id="rac-param-1">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Numerador ($A$):</label>
+                            <input type="number" id="rac-A" value="6" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-500">
+                        </div>
+                        <div id="rac-param-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Radicando / Base ($b$):</label>
+                            <input type="number" id="rac-B" value="3" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-500">
+                        </div>
+                    </div>
+
+                    <div id="rac-extra-params" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div id="rac-param-3">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Segundo Radicando ($a$ en conjugado / $n$ en índice $n$):</label>
+                            <input type="number" id="rac-C" value="5" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-purple-500">
+                        </div>
+                    </div>
+
+                    <button onclick="calcRacionalizacion()" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                        Racionalizar Expresión
+                    </button>
+
+                    <div id="rac-result" class="mt-4 bg-white border border-purple-200 p-4 rounded-xl text-sm font-mono-math text-slate-900 shadow-sm">
+                        Selecciona parámetros para procesar la racionalización.
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 3.2: ENTRENADOR / IDENTIFICADOR DE CASOS DE RACIONALIZACIÓN -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-sky-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap"></i> Herramienta Interactiva 2: Entrenador de Reconocimiento de Factor Multiplicante
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Pon a prueba tu agilidad para identificar por qué expresión multiplicar para racionalizar.</p>
+                    
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-slate-500 block mb-1">Expresión propuesta:</span>
+                            <div id="rac-quiz-expr" class="text-lg font-mono-math text-amber-700 font-bold">$$\frac{5}{\sqrt[5]{x^2}}$$</div>
+                        </div>
+                        <div id="rac-quiz-options" class="flex flex-wrap gap-2">
+                            <!-- Options generated dynamically -->
+                        </div>
+                    </div>
+                    <div id="rac-quiz-feedback" class="mt-3 text-xs font-medium hidden"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 4: NOTACIÓN CIENTÍFICA -->
+        <!-- ==================================================================== -->
+        <section id="section-notacion" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700 font-bold text-xl">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">4. Notación Científica</h2>
+                        <p class="text-sm text-slate-500">Ficha 4: Expresión $N = a \cdot 10^n$ ($1 \le a < 10$), órdenes de magnitud y aplicaciones contextualizadas</p>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 4.1: OPERADOR Y CONVERSOR DE NOTACIÓN CIENTÍFICA -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-bold text-amber-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Herramienta Interactiva 1: Calculadora de Notación Científica Paso a Paso
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Ingresa dos números en formato científico para realizar operaciones exactas ajustando el exponente $10^n$.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                        <!-- Numero 1 -->
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2">
+                            <span class="text-xs font-bold text-slate-700 block">Número 1 ($A \cdot 10^k$):</span>
+                            <div class="flex items-center gap-2">
+                                <input type="number" step="any" id="nc-a1" value="5.83" class="w-1/2 bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1.5 text-sm text-slate-900">
+                                <span class="text-xs text-slate-500 font-mono">$\times 10$</span>
+                                <input type="number" id="nc-k1" value="9" class="w-1/3 bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1.5 text-sm text-slate-900">
+                            </div>
+                        </div>
+                        <!-- Numero 2 -->
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2">
+                            <span class="text-xs font-bold text-slate-700 block">Número 2 ($B \cdot 10^p$):</span>
+                            <div class="flex items-center gap-2">
+                                <input type="number" step="any" id="nc-a2" value="7.5" class="w-1/2 bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1.5 text-sm text-slate-900">
+                                <span class="text-xs text-slate-500 font-mono">$\times 10$</span>
+                                <input type="number" id="nc-k2" value="10" class="w-1/3 bg-slate-50 border border-slate-300 rounded-md px-2.5 py-1.5 text-sm text-slate-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button onclick="calcNotacion('suma')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Sumar / Restar
+                        </button>
+                        <button onclick="calcNotacion('multiplicacion')" class="bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Multiplicar
+                        </button>
+                        <button onclick="calcNotacion('division')" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                            Dividir
+                        </button>
+                    </div>
+
+                    <div id="nc-result" class="bg-white border border-amber-200 p-4 rounded-xl text-sm font-mono-math text-slate-900 shadow-sm">
+                        Introduce valores para operar en notación científica.
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 4.2: EXPLORADOR DE ESCALAS DEL UNIVERSO -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <h3 class="text-lg font-bold text-sky-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-globe"></i> Herramienta Interactiva 2: Visualizador de Escalas del Universo (Micro a Macro)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Explora magnitudes reales extraídas de los ejercicios del Tema 2 (Masa del Sol, Virus, Masa terrestre, etc.).</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div onclick="selectScaleItem(0)" class="scale-card bg-white hover:bg-sky-50 border border-slate-200 p-3 rounded-xl cursor-pointer transition shadow-sm">
+                            <span class="text-xs text-sky-700 font-bold block">Microscópico</span>
+                            <h4 class="text-sm font-bold text-slate-900">Virus</h4>
+                            <p class="text-xs text-slate-600 font-mono mt-1">$1.0 \times 10^{-18} \text{ g}$</p>
+                        </div>
+                        <div onclick="selectScaleItem(1)" class="scale-card bg-white hover:bg-emerald-50 border border-slate-200 p-3 rounded-xl cursor-pointer transition shadow-sm">
+                            <span class="text-xs text-emerald-700 font-bold block">Biología humana</span>
+                            <h4 class="text-sm font-bold text-slate-900">Glóbulo Rojo</h4>
+                            <p class="text-xs text-slate-600 font-mono mt-1">$7.0 \times 10^{-6} \text{ m}$</p>
+                        </div>
+                        <div onclick="selectScaleItem(2)" class="scale-card bg-white hover:bg-purple-50 border border-slate-200 p-3 rounded-xl cursor-pointer transition shadow-sm">
+                            <span class="text-xs text-purple-700 font-bold block">Planeta Tierra</span>
+                            <h4 class="text-sm font-bold text-slate-900">Masa Terrestre</h4>
+                            <p class="text-xs text-slate-600 font-mono mt-1">$5.98 \times 10^{24} \text{ kg}$</p>
+                        </div>
+                        <div onclick="selectScaleItem(3)" class="scale-card bg-white hover:bg-amber-50 border border-slate-200 p-3 rounded-xl cursor-pointer transition shadow-sm">
+                            <span class="text-xs text-amber-700 font-bold block">Astrofísica</span>
+                            <h4 class="text-sm font-bold text-slate-900">Masa del Sol</h4>
+                            <p class="text-xs text-slate-600 font-mono mt-1">$1.97 \times 10^{30} \text{ kg}$</p>
+                        </div>
+                    </div>
+
+                    <div id="scale-detail-box" class="mt-4 bg-white p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed shadow-sm">
+                        Selecciona un elemento de la lista para ver su contextualización física y científica.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 5: LOGARITMOS Y PROPIEDADES -->
+        <!-- ==================================================================== -->
+        <section id="section-logaritmos" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 border border-rose-300 flex items-center justify-center text-rose-700 font-bold text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">5. Logaritmos y Propiedades</h2>
+                        <p class="text-sm text-slate-500">Ficha 5: Definición ($\log_a m = z \iff a^z = m$), historia de Neper, el número $e$ y leyes de operaciones</p>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN HISTÓRICA / NEPER Y NÚMERO E -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-6">
+                    <div class="md:col-span-8 bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <h3 class="text-rose-700 font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-scroll"></i> Definición y Consecuencias Directas
+                        </h3>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            El logaritmo en base $a > 0$ ($a \neq 1$) de un número positivo $m > 0$ es el exponente al que hay que elevar la base para obtener dicho número:
+                            $$\log_a m = z \iff a^z = m$$
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 pt-2">
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                                <strong>Logaritmo del Producto:</strong><br>
+                                $\log_a(x \cdot y) = \log_a x + \log_a y$
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                                <strong>Logaritmo del Cociente:</strong><br>
+                                $\log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y$
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                                <strong>Logaritmo de una Potencia:</strong><br>
+                                $\log_a(x^k) = k \cdot \log_a x$
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                                <strong>Fórmula Cambio de Base:</strong><br>
+                                $\log_a x = \frac{\log_b x}{\log_b a}$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4 bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-2">
+                        <h3 class="text-amber-800 font-bold text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-square-root-variable"></i> El Número $e$
+                        </h3>
+                        <p class="text-xs text-slate-700">
+                            Número irracional clave introducido formalmente por Euler:
+                            $$e = \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n \approx 2.7182818284...$$
+                        </p>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs text-slate-600 shadow-sm">
+                            • Logaritmo Decimal: $\log_{10} x = \log x$<br>
+                            • Logaritmo Neperiano: $\log_e x = \ln x$
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 5.1: CALCULADORA Y PASO A PASO LOGARÍTMICO -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-8">
+                    <h3 class="text-lg font-bold text-rose-800 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Herramienta Interactiva 1: Evaluador de Logaritmos y Cambio de Base
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">Calcula $\log_a(m)$ sin calculadora aplicando la definición exacta o cambio de base a 10/e.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Base del Logaritmo ($a$):</label>
+                            <input type="number" step="any" id="log-base" value="2" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-rose-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Argumento ($m > 0$):</label>
+                            <input type="number" step="any" id="log-arg" value="64" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-rose-500">
+                        </div>
+                    </div>
+
+                    <button onclick="calcLogaritmo()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-lg text-xs font-semibold transition shadow-sm">
+                        Calcular Logaritmo Paso a Paso
+                    </button>
+
+                    <div id="log-result" class="mt-4 bg-white border border-rose-200 p-4 rounded-xl text-sm font-mono-math text-slate-900 shadow-sm">
+                        Inserta base y argumento para evaluar...
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 5.2: GRÁFICO DUAL EXPONENCIAL VS LOGARÍTMICO EN CANVAS -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-amber-800 flex items-center gap-2">
+                                <i class="fa-solid fa-draw-polygon"></i> Herramienta Interactiva 2: Gráfico Dual $y = a^x$ vs $y = \log_a(x)$ (Simetría respecto a $y=x$)
+                            </h3>
+                            <p class="text-xs text-slate-500">Demostración visual de que la función logarítmica es la inversa de la exponencial.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-slate-700">Base $a$:</label>
+                                <input type="range" id="log-graph-base" min="1.2" max="3.5" step="0.1" value="2.0" class="w-28 accent-amber-600" oninput="drawLogGraph()">
+                                <span id="log-graph-val" class="text-xs font-mono text-amber-700 font-bold">2.0</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom:</label>
+                                <input type="range" id="log-zoom-slider" min="0.5" max="3.0" step="0.1" value="1.0" class="w-24 accent-rose-600" oninput="drawLogGraph()">
+                                <span id="log-zoom-val" class="text-xs font-mono text-rose-700 font-bold">1.0x</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full h-72 bg-slate-900 rounded-xl border border-slate-700 relative overflow-hidden shadow-inner">
+                        <canvas id="logCanvas" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 6: BATERÍA COMPLETA DE EJERCICIOS (RESUELTOS Y PROPUESTOS) -->
+        <!-- ==================================================================== -->
+        <section id="section-ejercicios" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-100 border border-cyan-300 flex items-center justify-center text-cyan-700 font-bold text-xl">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">6. Batería Completa de Ejercicios</h2>
+                        <p class="text-sm text-slate-500">Bloque 1: Resueltos paso a paso | Bloque 2: 50 ejercicios propuestos organizados por categorías de 4º ESO</p>
+                    </div>
+                </div>
+
+                <!-- Botones superiores para cambiar entre Bloque 1 y Bloque 2 -->
+                <div class="flex flex-wrap gap-3 mb-8 border-b border-slate-200 pb-4">
+                    <button id="btn-bloque-1" onclick="switchEjerciciosBloque('bloque1')" class="bloque-tab-btn active bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-square-check"></i> Bloque 1: Ejercicios Resueltos
+                    </button>
+                    <button id="btn-bloque-2" onclick="switchEjerciciosBloque('bloque2')" class="bloque-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs border border-slate-300 transition flex items-center gap-2">
+                        <i class="fa-solid fa-list-check"></i> Bloque 2: 50 Ejercicios Propuestos
+                    </button>
+                </div>
+
+                <!-- BLOQUE 1: EJERCICIOS RESUELTOS PASO A PASO -->
+                <div id="ejercicios-bloque-1" class="space-y-6">
+                    <div class="border-b border-slate-200 pb-3">
+                        <h3 class="text-xl font-extrabold text-cyan-900 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-cyan-600"></i> BLOQUE 1: Ejercicios Resueltos Característicos Paso a Paso
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">12 Ejercicios representativos del currículo de 4º ESO divididos en conceptos fundamentales y aplicaciones prácticas.</p>
+                    </div>
+
+                    <!-- SUBSECCIÓN A: CONCEPTOS MATEMÁTICOS FUNDAMENTALES -->
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2 text-sky-700 bg-sky-50 p-2.5 rounded-xl border border-sky-100">
+                            <i class="fa-solid fa-square-root-variable"></i> Part I: Conceptos y Operaciones Algebraicas Fundamentales
+                        </h4>
+
+                        <!-- Solved Ex 1 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-1')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 1: Simplificación de Potencias Complejas con Descomposición en Factores Primos</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Simplifica dejando el resultado en forma de potencia única o fracción irreducible: $$\frac{12^5 \cdot (18^{-2})^3 \cdot (-3)^4}{27^{-2} \cdot 16^2}$$
+                            </div>
+                            <div id="sol-1" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Descomponer las bases en factores primos: $12 = 2^2 \cdot 3$, $18 = 2 \cdot 3^2$, $27 = 3^3$, $16 = 2^4$.</p>
+                                <p><strong>Paso 2:</strong> Aplicar leyes de potencias en numerador y denominador:</p>
+                                <p>$$Numerator = (2^2 \cdot 3)^5 \cdot (2 \cdot 3^2)^{-6} \cdot 3^4 = (2^{10} \cdot 3^5) \cdot (2^{-6} \cdot 3^{-12}) \cdot 3^4 = 2^{10-6} \cdot 3^{5-12+4} = 2^4 \cdot 3^{-3}$$</p>
+                                <p>$$Denominator = (3^3)^{-2} \cdot (2^4)^2 = 3^{-6} \cdot 2^8$$</p>
+                                <p><strong>Paso 3:</strong> Operar el cociente final:</p>
+                                <p>$$\frac{2^4 \cdot 3^{-3}}{2^8 \cdot 3^{-6}} = 2^{4-8} \cdot 3^{-3 - (-6)} = 2^{-4} \cdot 3^3 = \frac{3^3}{2^4} = \frac{27}{16}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 2 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-2')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 2: Factor Común de la Mayor Potencia en Sumas Exponenciales</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Simplifica sin calcular las potencias elevadas: $$\frac{2^{22}}{2^{20} + 4^{10}}$$
+                            </div>
+                            <div id="sol-2" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Homogeneizar las bases en el denominador: $4^{10} = (2^2)^{10} = 2^{20}$.</p>
+                                <p><strong>Paso 2:</strong> Sumar términos semejantes en el denominador: $2^{20} + 2^{20} = 2 \cdot 2^{20} = 2^{21}$.</p>
+                                <p><strong>Paso 3:</strong> Simplificar el cociente final de potencias de igual base:</p>
+                                <p>$$\frac{2^{22}}{2^{21}} = 2^{22-21} = 2^1 = 2$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 3 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-3')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 3: Extracción de Factores y Suma de Radicales Semejantes</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Simplifica reduciendo a radicales semejantes: $$3\sqrt{18} + 5\sqrt{50} - 2\sqrt{8} - \sqrt{98}$$
+                            </div>
+                            <div id="sol-3" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Descomponer en factores primos cada radicando:</p>
+                                <p>$\cdot \; \sqrt{18} = \sqrt{3^2 \cdot 2} = 3\sqrt{2}$</p>
+                                <p>$\cdot \; \sqrt{50} = \sqrt{5^2 \cdot 2} = 5\sqrt{2}$</p>
+                                <p>$\cdot \; \sqrt{8} = \sqrt{2^2 \cdot 2} = 2\sqrt{2}$</p>
+                                <p>$\cdot \; \sqrt{98} = \sqrt{7^2 \cdot 2} = 7\sqrt{2}$</p>
+                                <p><strong>Paso 2:</strong> Sustituir y sacar factor común $\sqrt{2}$:</p>
+                                <p>$$3(3\sqrt{2}) + 5(5\sqrt{2}) - 2(2\sqrt{2}) - 7\sqrt{2} = 9\sqrt{2} + 25\sqrt{2} - 4\sqrt{2} - 7\sqrt{2}$$</p>
+                                <p><strong>Paso 3:</strong> Operar los coeficientes: $(9 + 25 - 4 - 7)\sqrt{2} = 23\sqrt{2}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 4 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-4')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 4: Operaciones con Radicales de Distinto Índice (Reducción a m.c.m.)</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Opera y simplifica al máximo dejando un único radical: $$\frac{\sqrt[3]{4} \cdot \sqrt{3}}{\sqrt[6]{12}}$$
+                            </div>
+                            <div id="sol-4" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Determinar el mínimo común múltiplo de los índices $\{3, 2, 6\} \implies \text{m.c.m.} = 6$.</p>
+                                <p><strong>Paso 2:</strong> Expresar los radicales con índice común 6 introduciendo exponentes:</p>
+                                <p>$$\sqrt[3]{4} = \sqrt[3]{2^2} = \sqrt[6]{(2^2)^2} = \sqrt[6]{2^4} = \sqrt[6]{16}$$</p>
+                                <p>$$\sqrt{3} = \sqrt[6]{3^3} = \sqrt[6]{27}$$</p>
+                                <p><strong>Paso 3:</strong> Introducir todo dentro de una sola raíz de índice 6 y factorizar 12:</p>
+                                <p>$$\sqrt[6]{\frac{2^4 \cdot 3^3}{12}} = \sqrt[6]{\frac{2^4 \cdot 3^3}{2^2 \cdot 3}} = \sqrt[6]{2^{4-2} \cdot 3^{3-1}} = \sqrt[6]{2^2 \cdot 3^2} = \sqrt[6]{36}$$</p>
+                                <p><strong>Paso 4:</strong> Simplificar índice y exponente dividiendo por 2: $\sqrt[6]{6^2} = \sqrt[3]{6}$.</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 5 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-5')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 5: Racionalización de Denominadores con Binomios Conjugados</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Racionaliza y simplifica la fracción: $$\frac{\sqrt{3}+1}{\sqrt{3}-1}$$
+                            </div>
+                            <div id="sol-5" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Multiplicar numerador y denominador por el conjugado del denominador $(\sqrt{3}+1)$:</p>
+                                <p>$$\frac{(\sqrt{3}+1)(\sqrt{3}+1)}{(\sqrt{3}-1)(\sqrt{3}+1)}$$</p>
+                                <p><strong>Paso 2:</strong> Desarrollar el cuadrado del binomio en el numerador y la diferencia de cuadrados en el denominador:</p>
+                                <p>$$\text{Numerador: } (\sqrt{3}+1)^2 = (\sqrt{3})^2 + 2\sqrt{3} + 1^2 = 3 + 2\sqrt{3} + 1 = 4 + 2\sqrt{3}$$</p>
+                                <p>$$\text{Denominador: } (\sqrt{3})^2 - 1^2 = 3 - 1 = 2$$</p>
+                                <p><strong>Paso 3:</strong> Dividir término a término: $$\frac{4 + 2\sqrt{3}}{2} = 2 + \sqrt{3}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 6 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-6')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 6: Resta Fraccionaria Racionalizando Previamente</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Racionaliza previamente y calcula: $$\frac{5-\sqrt{2}}{2-\sqrt{2}} - \frac{1}{\sqrt{2}}$$
+                            </div>
+                            <div id="sol-6" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Racionalizar el primer término multiplicando por $(2+\sqrt{2})$:</p>
+                                <p>$$\frac{(5-\sqrt{2})(2+\sqrt{2})}{(2-\sqrt{2})(2+\sqrt{2})} = \frac{10 + 5\sqrt{2} - 2\sqrt{2} - 2}{4 - 2} = \frac{8 + 3\sqrt{2}}{2}$$</p>
+                                <p><strong>Paso 2:</strong> Racionalizar el segundo término multiplicando por $\sqrt{2}$:</p>
+                                <p>$$\frac{1 \cdot \sqrt{2}}{\sqrt{2} \cdot \sqrt{2}} = \frac{\sqrt{2}}{2}$$</p>
+                                <p><strong>Paso 3:</strong> Restar ambas fracciones de igual denominador:</p>
+                                <p>$$\frac{8 + 3\sqrt{2}}{2} - \frac{\sqrt{2}}{2} = \frac{8 + 2\sqrt{2}}{2} = 4 + \sqrt{2}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 7 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-7')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 7: Notación Científica con Ajuste de Exponentes</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Opera y expresa en notación científica ajustada: $$\frac{3 \cdot 10^{-5} + 7 \cdot 10^{-4}}{10^6 - 5 \cdot 10^5}$$
+                            </div>
+                            <div id="sol-7" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Sacar factor común la potencia menor en el numerador ($10^{-5}$):</p>
+                                <p>$$3 \cdot 10^{-5} + 70 \cdot 10^{-5} = (3 + 70) \cdot 10^{-5} = 73 \cdot 10^{-5} = 7.3 \cdot 10^{-4}$$</p>
+                                <p><strong>Paso 2:</strong> Sacar factor común la potencia menor en el denominador ($10^5$):</p>
+                                <p>$$10 \cdot 10^5 - 5 \cdot 10^5 = (10 - 5) \cdot 10^5 = 5 \cdot 10^5$$</p>
+                                <p><strong>Paso 3:</strong> Dividir coeficientes y restar exponentes de $10$:</p>
+                                <p>$$\frac{7.3 \cdot 10^{-4}}{5 \cdot 10^5} = \left(\frac{7.3}{5}\right) \cdot 10^{-4 - 5} = 1.46 \times 10^{-9}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 8 -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 shadow-sm">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-8')">
+                                <span class="font-bold text-slate-900 text-sm">Ejercicio Resuelto 8: Agrupación y Condensación Logarítmica</span>
+                                <button class="text-sky-700 text-xs hover:underline flex items-center gap-1 font-semibold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 mt-2 font-mono-math">
+                                Enunciado: Reduce a un único logaritmo: $$A = 3\ln 2 + \frac{1}{3}\ln 8 - \frac{1}{2}\ln 25$$
+                            </div>
+                            <div id="sol-8" class="hidden mt-4 pt-4 border-t border-slate-200 text-xs text-slate-800 space-y-2 bg-white p-3 rounded-lg font-mono-math shadow-sm">
+                                <p><strong>Paso 1:</strong> Introducir los coeficientes como exponentes en los argumentos:</p>
+                                <p>$\cdot \; 3\ln 2 = \ln(2^3) = \ln 8$</p>
+                                <p>$\cdot \; \frac{1}{3}\ln 8 = \ln(\sqrt[3]{8}) = \ln 2$</p>
+                                <p>$\cdot \; \frac{1}{2}\ln 25 = \ln(\sqrt{25}) = \ln 5$</p>
+                                <p><strong>Paso 2:</strong> Sumar y restar logaritmos (producto y cociente):</p>
+                                <p>$$A = \ln 8 + \ln 2 - \ln 5 = \ln(8 \cdot 2) - \ln 5 = \ln\left(\frac{16}{5}\right)$$</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBSECCIÓN B: APLICACIONES DESTACADAS EN LA VIDA REAL -->
+                    <div class="space-y-4 pt-4">
+                        <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2 text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
+                            <i class="fa-solid fa-earth-americas text-emerald-600"></i> Part II: Aplicaciones Destacadas a la Vida Real y Contexto Científico
+                        </h4>
+
+                        <!-- Solved Ex 9 (Astrofísica) -->
+                        <div class="bg-white border-2 border-emerald-300 rounded-xl p-4 shadow-md border-l-8 border-l-emerald-600 space-y-2">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-9')">
+                                <span class="font-bold text-emerald-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-rocket text-emerald-600"></i> Ejercicio 9 (Astrofísica & Cosmología): Distancia en Años Luz y Tiempo de Misión
+                                </span>
+                                <button class="text-emerald-700 text-xs hover:underline flex items-center gap-1 font-bold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución Completa
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 font-mono-math">
+                                Enunciado: La estrella $\alpha$-Centauri se ubica a $4.3 \text{ años luz}$ de la Tierra. Sabiendo que la velocidad de la luz es $v = 300\,000 \text{ km/s}$:
+                                <br>
+                                <strong>a)</strong> Expresa dicha distancia en kilómetros usando notación científica.
+                                <br>
+                                <strong>b)</strong> ¿Cuántos años tardaría en llegar una sonda espacial viajando a una velocidad constante de $10 \text{ km/s}$?
+                            </div>
+                            <div id="sol-9" class="hidden mt-4 pt-4 border-t border-emerald-100 text-xs text-slate-800 space-y-2 bg-emerald-50/50 p-3 rounded-lg font-mono-math">
+                                <p><strong>a) Cálculo de 1 año luz en km:</strong></p>
+                                <p>$$1 \text{ año} = 365 \cdot 24 \cdot 3600 \text{ s} = 3.1536 \times 10^7 \text{ s}$$</p>
+                                <p>$$\text{Distancia de 1 año luz} = (3 \times 10^5 \text{ km/s}) \times (3.1536 \times 10^7 \text{ s}) = 9.4608 \times 10^{12} \text{ km}$$</p>
+                                <p>$$\text{Distancia a } \alpha\text{-Centauri} = 4.3 \times (9.4608 \times 10^{12}) \approx 4.068 \times 10^{13} \text{ km}$$</p>
+                                <p class="pt-2"><strong>b) Tiempo de viaje de la nave a $10 \text{ km/s}$ ($10^1 \text{ km/s}$):</strong></p>
+                                <p>$$t = \frac{d}{v} = \frac{4.068 \times 10^{13} \text{ km}}{10 \text{ km/s}} = 4.068 \times 10^{12} \text{ segundos}$$</p>
+                                <p>Convertir a años: $$\frac{4.068 \times 10^{12}}{3.1536 \times 10^7} \approx 1.29 \times 10^5 \text{ años} = 129\,000 \text{ años}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 10 (Acústica) -->
+                        <div class="bg-white border-2 border-rose-300 rounded-xl p-4 shadow-md border-l-8 border-l-rose-600 space-y-2">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-10')">
+                                <span class="font-bold text-rose-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-volume-high text-rose-600"></i> Ejercicio 10 (Acústica & Salud Ambiental): Escala Logarítmica de Decibelios ($dB$)
+                                </span>
+                                <button class="text-rose-700 text-xs hover:underline flex items-center gap-1 font-bold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución Completa
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 font-mono-math">
+                                Enunciado: El nivel sonoro $L$ en decibelios ($dB$) se define mediante la función logarítmica: $$L = 10 \cdot \log_{10}\left(\frac{I}{I_0}\right)$$
+                                donde $I_0 = 10^{-12} \text{ W/m}^2$ es la intensidad umbral.
+                                <br>
+                                <strong>a)</strong> Calcula el nivel sonoro $L$ generado por una turbina de avión con $I = 10^2 \text{ W/m}^2$.
+                                <br>
+                                <strong>b)</strong> Si el ruido en una avenida urbana se incrementa en $30 \text{ dB}$ (pasa de $60 \text{ dB}$ a $90 \text{ dB}$), ¿por qué factor se ha multiplicado la intensidad sonora real $I$?
+                            </div>
+                            <div id="sol-10" class="hidden mt-4 pt-4 border-t border-rose-100 text-xs text-slate-800 space-y-2 bg-rose-50/50 p-3 rounded-lg font-mono-math">
+                                <p><strong>a) Evaluación de la turbina:</strong></p>
+                                <p>$$L = 10 \cdot \log_{10}\left(\frac{10^2}{10^{-12}}\right) = 10 \cdot \log_{10}(10^{14}) = 10 \cdot 14 = 140 \text{ dB}$$</p>
+                                <p class="pt-2"><strong>b) Factor de incremento para $\Delta L = 30 \text{ dB}$:</strong></p>
+                                <p>$$L_2 - L_1 = 10 \log_{10}\left(\frac{I_2}{I_0}\right) - 10 \log_{10}\left(\frac{I_1}{I_0}\right) = 10 \log_{10}\left(\frac{I_2}{I_1}\right)$$</p>
+                                <p>$$30 = 10 \log_{10}\left(\frac{I_2}{I_1}\right) \implies \log_{10}\left(\frac{I_2}{I_1}\right) = 3 \implies \frac{I_2}{I_1} = 10^3 = 1000$$</p>
+                                <p>La intensidad física se ha multiplicado por $1000$ (un aumento de $30 \text{ dB}$ multiplica por $10^3$ la energía física sonora).</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 11 (Microbiología) -->
+                        <div class="bg-white border-2 border-amber-300 rounded-xl p-4 shadow-md border-l-8 border-l-amber-600 space-y-2">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-11')">
+                                <span class="font-bold text-amber-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-microscope text-amber-600"></i> Ejercicio 11 (Microbiología & Nanotecnología): Masa Viral vs Masa Macro
+                                </span>
+                                <button class="text-amber-700 text-xs hover:underline flex items-center gap-1 font-bold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución Completa
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 font-mono-math">
+                                Enunciado: La masa de un virus común es de $1.0 \times 10^{-18} \text{ g}$. Una ballena azul pesa $138 \text{ toneladas}$ ($1.38 \times 10^8 \text{ g}$).
+                                <br>
+                                <strong>a)</strong> ¿Cuántos virus son necesarios para igualar la masa de una sola ballena azul?
+                                <br>
+                                <strong>b)</strong> Si alineáramos todos esos virus sabiendo que cada uno mide $7.0 \times 10^{-9} \text{ m}$, ¿cuántos kilómetros mediría dicha fila?
+                            </div>
+                            <div id="sol-11" class="hidden mt-4 pt-4 border-t border-amber-100 text-xs text-slate-800 space-y-2 bg-amber-50/50 p-3 rounded-lg font-mono-math">
+                                <p><strong>a) Número de virus requeridos:</strong></p>
+                                <p>$$N = \frac{1.38 \times 10^8 \text{ g}}{1.0 \times 10^{-18} \text{ g}} = 1.38 \times 10^{8 - (-18)} = 1.38 \times 10^{26} \text{ virus}$$</p>
+                                <p class="pt-2"><strong>b) Longitud total en kilómetros:</strong></p>
+                                <p>$$\text{Longitud en metros} = (1.38 \times 10^{26}) \times (7.0 \times 10^{-9} \text{ m}) = 9.66 \times 10^{17} \text{ m}$$</p>
+                                <p>Convertir a km ($\div 10^3$): $$\frac{9.66 \times 10^{17}}{10^3} = 9.66 \times 10^{14} \text{ km}$$</p>
+                            </div>
+                        </div>
+
+                        <!-- Solved Ex 12 (Química) -->
+                        <div class="bg-white border-2 border-purple-300 rounded-xl p-4 shadow-md border-l-8 border-l-purple-600 space-y-2">
+                            <div class="flex justify-between items-center cursor-pointer" onclick="toggleSolution('sol-12')">
+                                <span class="font-bold text-purple-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-flask text-purple-600"></i> Ejercicio 12 (Química & Bioquímica): Acidez y Función Logarítmica de pH
+                                </span>
+                                <button class="text-purple-700 text-xs hover:underline flex items-center gap-1 font-bold">
+                                    <i class="fa-solid fa-chevron-down"></i> Ver Solución Completa
+                                </button>
+                            </div>
+                            <div class="text-xs text-slate-700 font-mono-math">
+                                Enunciado: El $\text{pH}$ se define como $\text{pH} = -\log_{10}[\text{H}^+]$, donde $[\text{H}^+]$ es la concentración de iones de hidrógeno en moles por litro ($\text{M}$).
+                                <br>
+                                <strong>a)</strong> Halla el $\text{pH}$ de un jugo gástrico con $[\text{H}^+] = 3.2 \times 10^{-2} \text{ M}$ (dato: $\log_{10} 3.2 \approx 0.505$).
+                                <br>
+                                <strong>b)</strong> Si una bebida carbonatada tiene un $\text{pH} = 3.0$, ¿cuál es su concentración $[\text{H}^+]$?
+                            </div>
+                            <div id="sol-12" class="hidden mt-4 pt-4 border-t border-purple-100 text-xs text-slate-800 space-y-2 bg-purple-50/50 p-3 rounded-lg font-mono-math">
+                                <p><strong>a) Cálculo del pH del jugo gástrico:</strong></p>
+                                <p>$$\text{pH} = -\log_{10}(3.2 \times 10^{-2}) = -(\log_{10} 3.2 + \log_{10} 10^{-2}) = -(0.505 - 2) = -(-1.495) = 1.495 \approx 1.50$$</p>
+                                <p class="pt-2"><strong>b) Concentración $[\text{H}^+]$ para $\text{pH} = 3.0$:</strong></p>
+                                <p>$$3.0 = -\log_{10}[\text{H}^+] \implies \log_{10}[\text{H}^+] = -3.0 \implies [\text{H}^+] = 10^{-3} \text{ M} = 0.001 \text{ M}$$</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- BLOQUE 2: 50 EJERCICIOS PROPUESTOS ORGANIZADOS EN CATEGORÍAS -->
+                <div id="ejercicios-bloque-2" class="space-y-6 hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-3">
+                        <h3 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-sky-600"></i> BLOQUE 2: Ejercicios Propuestos por Categorías
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">6 Categorías • Organizados por bloques de 4º ESO</span>
+                    </div>
+
+                    <!-- Filter Buttons for categories -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterCategory('cat-all')" class="cat-btn bg-sky-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm">Todos</button>
+                        <button onclick="filterCategory('cat-pot')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">1. Potencias</button>
+                        <button onclick="filterCategory('cat-rad')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">2. Radicales</button>
+                        <button onclick="filterCategory('cat-rac')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">3. Racionalización</button>
+                        <button onclick="filterCategory('cat-nc')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">4. Notación Científica</button>
+                        <button onclick="filterCategory('cat-log')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">5. Logaritmos</button>
+                        <button onclick="filterCategory('cat-real')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300">6. Vida Real</button>
+                    </div>
+
+                    <div id="exercise-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dynamic 50 exercises generated via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================== -->
+        <!-- TAB 7: TEST INTERACTIVO DE AUTOEVALUACIÓN -->
+        <!-- ==================================================================== -->
+        <section id="section-test" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 border-b border-slate-200 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 font-bold text-xl">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900">Test de Autoevaluación • Tema 2</h2>
+                        <p class="text-sm text-slate-500">Responde a las 5 preguntas de opción múltiple para comprobar tu nivel antes del examen de 4º ESO.</p>
+                    </div>
+                </div>
+
+                <form id="quiz-form" class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <span class="text-xs font-bold text-sky-700 uppercase">Pregunta 1</span>
+                        <p class="text-sm text-slate-900 font-medium">¿Cuál es el valor simplificado de la expresión exponente $(-3)^{-4}$?</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="A" class="accent-sky-600"> A) $-81$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="B" class="accent-sky-600"> B) $\frac{1}{81}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-sky-50 cursor-pointer transition">
+                                <input type="radio" name="q1" value="C" class="accent-sky-600"> C) $-\frac{1}{81}$
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <span class="text-xs font-bold text-emerald-700 uppercase">Pregunta 2</span>
+                        <p class="text-sm text-slate-900 font-medium">Al extraer el máximo de factores del radical $\sqrt{2160}$, se obtiene:</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="A" class="accent-emerald-600"> A) $12\sqrt{15}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="B" class="accent-emerald-600"> B) $36\sqrt{5}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 cursor-pointer transition">
+                                <input type="radio" name="q2" value="C" class="accent-emerald-600"> C) $6\sqrt{30}$
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <span class="text-xs font-bold text-purple-700 uppercase">Pregunta 3</span>
+                        <p class="text-sm text-slate-900 font-medium">Al racionalizar la fracción binomia $\frac{3}{\sqrt{5}-\sqrt{2}}$ obtenemos:</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-purple-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="A" class="accent-purple-600"> A) $\sqrt{5}-\sqrt{2}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-purple-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="B" class="accent-purple-600"> B) $\sqrt{5}+\sqrt{2}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-purple-50 cursor-pointer transition">
+                                <input type="radio" name="q3" value="C" class="accent-purple-600"> C) $\frac{3(\sqrt{5}+\sqrt{2})}{3}$
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <span class="text-xs font-bold text-amber-700 uppercase">Pregunta 4</span>
+                        <p class="text-sm text-slate-900 font-medium">El producto $(4 \times 10^{-12}) \cdot (5 \times 10^{-3})$ expresado correctamente en notación científica es:</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-amber-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="A" class="accent-amber-600"> A) $20 \times 10^{-15}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-amber-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="B" class="accent-amber-600"> B) $2.0 \times 10^{-14}$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-amber-50 cursor-pointer transition">
+                                <input type="radio" name="q4" value="C" class="accent-amber-600"> C) $2.0 \times 10^{-15}$
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl space-y-3">
+                        <span class="text-xs font-bold text-rose-700 uppercase">Pregunta 5</span>
+                        <p class="text-sm text-slate-900 font-medium">Si $\log 2 \approx 0.301$, ¿cuál es el valor de $\log 5$ sin usar calculadora?</p>
+                        <div class="space-y-2 text-xs text-slate-700">
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-rose-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="A" class="accent-rose-600"> A) $0.699$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-rose-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="B" class="accent-rose-600"> B) $0.500$
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-white border border-slate-200 rounded-lg hover:bg-rose-50 cursor-pointer transition">
+                                <input type="radio" name="q5" value="C" class="accent-rose-600"> C) $1.301$
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="evaluateQuiz()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition text-sm">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Enviar y Evaluar Test
+                    </button>
+                </form>
+
+                <!-- Quiz Results Container -->
+                <div id="quiz-results" class="hidden mt-8 p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center space-y-4 shadow-sm">
+                    <div id="quiz-score-badge" class="inline-block px-4 py-2 rounded-full text-lg font-extrabold"></div>
+                    <h3 id="quiz-feedback-title" class="text-xl font-bold text-slate-900"></h3>
+                    <p id="quiz-feedback-msg" class="text-sm text-slate-700 max-w-lg mx-auto leading-relaxed"></p>
+                    <div id="quiz-breakdown" class="text-left text-xs space-y-2 pt-4 border-t border-slate-200"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-50 border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 mt-12 text-slate-600 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-bold text-slate-900">Colegio San Gabriel • Departamento de Matemáticas</p>
+                <p class="mt-1">Tema 2: Potencias y Raíces • 4º de Educación Secundaria Obligatoria (ESO)</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="indexmat4.html" class="hover:text-sky-700 transition flex items-center gap-1 font-semibold">
+                    <i class="fa-solid fa-house"></i> Volver a Índice
+                </a>
+                <span class="text-slate-300">|</span>
+                <span>Recurso Educativo Digital v3.0</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function renderMath(callback) {
+            const executeTypeset = () => {
+                // 1. Fast & Bulletproof KaTeX Auto-Render Pass
+                if (typeof renderMathInElement === 'function') {
+                    try {
+                        renderMathInElement(document.body, {
+                            delimiters: [
+                                {left: '$$', right: '$$', display: true},
+                                {left: '$', right: '$', display: false},
+                                {left: '\\(', right: '\\)', display: false},
+                                {left: '\\[', right: '\\]', display: true}
+                            ],
+                            throwOnError: false
+                        });
+                    } catch(err) {
+                        console.warn('KaTeX render warning:', err);
+                    }
+                }
+
+                // 2. MathJax v3 Pass
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise().then(() => {
+                        if (callback) callback();
+                    }).catch(err => {
+                        console.warn('MathJax error:', err);
+                        if (callback) callback();
+                    });
+                } else if (callback) {
+                    callback();
+                }
+            };
+
+            executeTypeset();
+            // Fallback retries to capture dynamic layout changes or delayed CDN loads
+            setTimeout(executeTypeset, 200);
+            setTimeout(executeTypeset, 800);
+        }
+
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active style from buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show active tab
+            const targetSection = document.getElementById('section-' + tabId);
+            if (targetSection) targetSection.classList.remove('hidden');
+            
+            const targetBtn = document.getElementById('tab-btn-' + tabId);
+            if (targetBtn) targetBtn.classList.add('active');
+
+            // Trigger re-render of LaTeX equations inside new tab
+            renderMath();
+
+            // Draw canvas graphs if target tab contains canvas
+            if (tabId === 'potencias') drawExponentialGraph();
+            if (tabId === 'radicales') drawTeodoroSpiral();
+            if (tabId === 'logaritmos') drawLogGraph();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleSolution(solId) {
+            const el = document.getElementById(solId);
+            if (el) {
+                el.classList.toggle('hidden');
+                renderMath();
+            }
+        }
+
+        function calcPotencia(op) {
+            const a = parseFloat(document.getElementById('pot-base').value) || 2;
+            const m = parseFloat(document.getElementById('pot-exp1').value) || 0;
+            const n = parseFloat(document.getElementById('pot-exp2').value) || 0;
+            const resDiv = document.getElementById('pot-result');
+
+            let stepsHTML = "";
+            if (op === 'producto') {
+                const totalExp = m + n;
+                const val = Math.pow(a, totalExp);
+                stepsHTML = `
+                    <p><strong>Operación:</strong> $${a}^{${m}} \\cdot ${a}^{${n}}$</p>
+                    <p><strong>Paso 1 (Sumar exponentes):</strong> $${a}^{${m} + (${n})} = ${a}^{${totalExp}}$</p>
+                    <p><strong>Paso 2 (Resultado Numérico):</strong> $${a}^{${totalExp}} = ${val}$</p>
+                `;
+            } else if (op === 'cociente') {
+                const totalExp = m - n;
+                const val = Math.pow(a, totalExp);
+                stepsHTML = `
+                    <p><strong>Operación:</strong> $\\frac{${a}^{${m}}}{${a}^{${n}}}$</p>
+                    <p><strong>Paso 1 (Restar exponentes):</strong> $${a}^{${m} - (${n})} = ${a}^{${totalExp}}$</p>
+                    <p><strong>Paso 2 (Resultado Numérico):</strong> $${a}^{${totalExp}} = ${val}$</p>
+                `;
+            } else if (op === 'potencia') {
+                const totalExp = m * n;
+                const val = Math.pow(a, totalExp);
+                stepsHTML = `
+                    <p><strong>Operación:</strong> $(${a}^{${m}})^{${n}}$</p>
+                    <p><strong>Paso 1 (Multiplicar exponentes):</strong> $${a}^{${m} \\cdot ${n}} = ${a}^{${totalExp}}$</p>
+                    <p><strong>Paso 2 (Resultado Numérico):</strong> $${a}^{${totalExp}} = ${val}$</p>
+                `;
+            }
+
+            resDiv.innerHTML = stepsHTML;
+            renderMath();
+        }
+
+        function drawExponentialGraph() {
+            const canvas = document.getElementById('exponentialCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const width = rect.width;
+            const height = rect.height;
+            const base = parseFloat(document.getElementById('exp-base-slider').value) || 2.0;
+            const zoom = parseFloat(document.getElementById('exp-zoom-slider')?.value) || 1.0;
+
+            document.getElementById('exp-base-val').innerText = base.toFixed(1);
+            if (document.getElementById('exp-zoom-val')) {
+                document.getElementById('exp-zoom-val').innerText = zoom.toFixed(1) + 'x';
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            const scaleX = (width / 12) * zoom;
+            const scaleY = (height / 10) * zoom;
+            const originX = width / 2;
+            const originY = height * 0.7;
+
+            // Background grid lines
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+
+            for (let x = originX % scaleX; x < width; x += scaleX) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = originY % scaleY; y < height; y += scaleY) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // X and Y axes
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, originY); ctx.lineTo(width, originY);
+            ctx.moveTo(originX, 0); ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // Axis indicators
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '10px Inter, sans-serif';
+            ctx.fillText('X', width - 15, originY - 6);
+            ctx.fillText('Y', originX + 6, 15);
+
+            // Horizontal asymptote y = 0
+            ctx.strokeStyle = '#f59e0b';
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(0, originY);
+            ctx.lineTo(width, originY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Plot curve y = a^x
+            ctx.beginPath();
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 2.5;
+
+            let firstPoint = true;
+            for (let px = 0; px <= width; px += 1) {
+                const x = (px - originX) / scaleX;
+                const y = Math.pow(base, x);
+                const py = originY - (y * scaleY);
+
+                if (py >= -50 && py <= height + 50) {
+                    if (firstPoint) { ctx.moveTo(px, py); firstPoint = false; }
+                    else { ctx.lineTo(px, py); }
+                }
+            }
+            ctx.stroke();
+
+            // Point (0, 1)
+            const p0x = originX;
+            const p0y = originY - (1 * scaleY);
+            if (p0y >= 0 && p0y <= height) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(p0x, p0y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#e0f2fe';
+                ctx.font = '11px Inter, sans-serif';
+                ctx.fillText('(0, 1)', p0x + 8, p0y - 4);
+            }
+
+            // Point (1, a)
+            const p1x = originX + (1 * scaleX);
+            const p1y = originY - (base * scaleY);
+            if (p1x >= 0 && p1x <= width && p1y >= 0 && p1y <= height) {
+                ctx.fillStyle = '#a855f7';
+                ctx.beginPath();
+                ctx.arc(p1x, p1y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f3e8ff';
+                ctx.font = '11px Inter, sans-serif';
+                ctx.fillText(`(1, ${base.toFixed(1)})`, p1x + 8, p1y - 4);
+            }
+        }
+
+        function calcExtractFactors() {
+            const idx = parseInt(document.getElementById('rad-index').value) || 2;
+            const num = parseInt(document.getElementById('rad-num').value) || 2160;
+            const resDiv = document.getElementById('rad-result');
+
+            if (num <= 1) {
+                resDiv.innerHTML = "Introduce un número entero positivo mayor que 1.";
+                return;
+            }
+
+            // Factorize num
+            let temp = num;
+            const factors = {};
+            for (let d = 2; d * d <= temp; d++) {
+                while (temp % d === 0) {
+                    factors[d] = (factors[d] || 0) + 1;
+                    temp /= d;
+                }
+            }
+            if (temp > 1) factors[temp] = (factors[temp] || 0) + 1;
+
+            let outFactor = 1;
+            let inFactor = 1;
+            let factDecompStr = [];
+
+            for (let p in factors) {
+                const count = factors[p];
+                factDecompStr.push(`${p}^{${count}}`);
+                const outExp = Math.floor(count / idx);
+                const inExp = count % idx;
+
+                outFactor *= Math.pow(parseInt(p), outExp);
+                inFactor *= Math.pow(parseInt(p), inExp);
+            }
+
+            const latexDecomp = factDecompStr.join(' \\cdot ');
+            let resultLatex = "";
+
+            if (outFactor === 1 && inFactor === num) {
+                resultLatex = `\\text{No se pueden extraer factores del radical: } \\sqrt[${idx}]{${num}}`;
+            } else if (inFactor === 1) {
+                resultLatex = `\\sqrt[${idx}]{${num}} = ${outFactor}`;
+            } else {
+                const outStr = outFactor > 1 ? outFactor.toString() : "";
+                resultLatex = `\\sqrt[${idx}]{${num}} = ${outStr} \\sqrt[${idx}]{${inFactor}}`;
+            }
+
+            resDiv.innerHTML = `
+                <p><strong>Descomposición en primos:</strong> $${num} = ${latexDecomp}$</p>
+                <p class="mt-2"><strong>Proceso de Extracción:</strong> Agrupar de a $${idx}$ factores iguales.</p>
+                <p class="mt-2 text-base font-bold text-emerald-700"><strong>Resultado Irreducible:</strong> $${resultLatex}$</p>
+            `;
+
+            renderMath();
+        }
+
+        function drawTeodoroSpiral() {
+            const canvas = document.getElementById('teodoroCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const width = rect.width;
+            const height = rect.height;
+            const steps = parseInt(document.getElementById('teodoro-steps').value) || 6;
+            document.getElementById('teodoro-steps-val').innerText = `${steps} (\\sqrt{${steps+1}})`;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const unit = Math.min(width, height) / 7;
+
+            let angle = 0;
+            let currRadius = unit;
+
+            // Draw initial segment
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX + unit, centerY);
+            ctx.stroke();
+
+            for (let i = 1; i <= steps; i++) {
+                const prevX = centerX + Math.cos(angle) * currRadius;
+                const prevY = centerY + Math.sin(angle) * currRadius;
+
+                // Perpendicular angle
+                const perpAngle = angle + Math.PI / 2;
+                const nextX = prevX + Math.cos(perpAngle) * unit;
+                const nextY = prevY + Math.sin(perpAngle) * unit;
+
+                // Draw triangle
+                ctx.fillStyle = `rgba(14, 165, 233, 0.15)`;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(prevX, prevY);
+                ctx.lineTo(nextX, nextY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw hypotenuse
+                ctx.strokeStyle = '#10b981';
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(nextX, nextY);
+                ctx.stroke();
+
+                // Update radius & angle for next step
+                currRadius = Math.sqrt(currRadius * currRadius + unit * unit);
+                angle = Math.atan2(nextY - centerY, nextX - centerX);
+            }
+        }
+
+        function updateRacInputs() {
+            const type = document.getElementById('rac-type').value;
+            const extraParams = document.getElementById('rac-extra-params');
+            if (type === 'conjugado' || type === 'indice_n') {
+                extraParams.classList.remove('hidden');
+            } else {
+                extraParams.classList.add('hidden');
+            }
+        }
+
+        function calcRacionalizacion() {
+            const type = document.getElementById('rac-type').value;
+            const A = parseInt(document.getElementById('rac-A').value) || 1;
+            const B = parseInt(document.getElementById('rac-B').value) || 2;
+            const C = parseInt(document.getElementById('rac-C').value) || 3;
+            const resDiv = document.getElementById('rac-result');
+
+            let html = "";
+            if (type === 'monomio') {
+                html = `
+                    <p><strong>Expresión Original:</strong> $\\frac{${A}}{\\sqrt{${B}}}$</p>
+                    <p><strong>Paso 1:</strong> Multiplicar por $\\frac{\\sqrt{${B}}}{\\sqrt{${B}}}$</p>
+                    <p><strong>Paso 2:</strong> $\\frac{${A} \\cdot \\sqrt{${B}}}{\\sqrt{${B}}^2} = \\frac{${A}\\sqrt{${B}}}{${B}}$</p>
+                `;
+            } else if (type === 'conjugado') {
+                const denomVal = Math.abs(C - B);
+                html = `
+                    <p><strong>Expresión Original:</strong> $\\frac{${A}}{\\sqrt{${C}} + \\sqrt{${B}}}$</p>
+                    <p><strong>Paso 1 (Multiplicar por el conjugado):</strong> $\\frac{${A}(\\sqrt{${C}} - \\sqrt{${B}})}{(\\sqrt{${C}} + \\sqrt{${B}})(\\sqrt{${C}} - \\sqrt{${B}})}$</p>
+                    <p><strong>Paso 2 (Aplicar diferencia de cuadrados):</strong> $\\frac{${A}(\\sqrt{${C}} - \\sqrt{${B}})}{${C} - ${B}} = \\frac{${A}(\\sqrt{${C}} - \\sqrt{${B}})}{${denomVal}}$</p>
+                `;
+            } else {
+                html = `
+                    <p><strong>Expresión Original:</strong> $\\frac{${A}}{\\sqrt[${C}]{${B}}}$</p>
+                    <p><strong>Paso 1:</strong> Para completar el exponente a $${C}$, multiplicamos por $\\sqrt[${C}]{${B}^{${C-1}}}$</p>
+                    <p><strong>Resultado:</strong> $\\frac{${A} \\sqrt[${C}]{${B}^{${C-1}}}}{${B}}$</p>
+                `;
+            }
+
+            resDiv.innerHTML = html;
+            renderMath();
+        }
+
+        function calcNotacion(op) {
+            const a1 = parseFloat(document.getElementById('nc-a1').value) || 1;
+            const k1 = parseInt(document.getElementById('nc-k1').value) || 0;
+            const a2 = parseFloat(document.getElementById('nc-a2').value) || 1;
+            const k2 = parseInt(document.getElementById('nc-k2').value) || 0;
+            const resDiv = document.getElementById('nc-result');
+
+            let steps = "";
+            if (op === 'multiplicacion') {
+                const resCoef = a1 * a2;
+                const resExp = k1 + k2;
+                const normExp = Math.floor(Math.log10(Math.abs(resCoef)));
+                const normCoef = resCoef / Math.pow(10, normExp);
+                const finalExp = resExp + normExp;
+
+                steps = `
+                    <p><strong>Operación:</strong> $( ${a1} \\times 10^{${k1}} ) \\cdot ( ${a2} \\times 10^{${k2}} )$</p>
+                    <p><strong>Paso 1:</strong> $( ${a1} \\cdot ${a2} ) \\times 10^{${k1} + ${k2}} = ${resCoef.toFixed(4)} \\times 10^{${resExp}}$</p>
+                    <p class="text-amber-800 font-bold mt-2"><strong>Ajuste Estándar:</strong> $${normCoef.toFixed(4)} \\times 10^{${finalExp}}$</p>
+                `;
+            } else if (op === 'division') {
+                const resCoef = a1 / a2;
+                const resExp = k1 - k2;
+                steps = `
+                    <p><strong>Operación:</strong> $\\frac{ ${a1} \\times 10^{${k1}} }{ ${a2} \\times 10^{${k2}} }$</p>
+                    <p><strong>Paso 1:</strong> $( ${a1} / ${a2} ) \\times 10^{${k1} - (${k2})} = ${resCoef.toFixed(4)} \\times 10^{${resExp}}$</p>
+                `;
+            } else {
+                steps = `<p>Para sumar/restar notación científica se requiere forzar el exponente común $10^{${Math.max(k1,k2)}}$.</p>`;
+            }
+
+            resDiv.innerHTML = steps;
+            renderMath();
+        }
+
+        const scaleItems = [
+            { title: "Virus de gripe / Estructura biológica", val: "$1.0 \\times 10^{-18} \\text{ g}$", desc: "Se requieren aproximadamente $1.38 \\times 10^{26}$ virus para equiparar la masa de una ballena azul ($138 \\text{ toneladas}$)." },
+            { title: "Glóbulo Rojo", val: "$7.0 \\times 10^{-6} \\text{ m}$", desc: "El diámetro aproximado de una célula sanguínea humana es de $7$ micrómetros ($7.0 \\times 10^{-6} \\text{ m}$)." },
+            { title: "Masa de la Tierra", val: "$5.98 \\times 10^{24} \\text{ kg}$", desc: "Masa planetaria calculada mediante la constante de gravitación universal de Newton." },
+            { title: "Masa del Sol", val: "$1.97 \\times 10^{30} \\text{ kg}$", desc: "Representa el 99.86% de toda la masa del sistema solar ($330\\,000$ veces la Tierra)." }
+        ];
+
+        function selectScaleItem(idx) {
+            const item = scaleItems[idx];
+            const box = document.getElementById('scale-detail-box');
+            box.innerHTML = `
+                <h4 class="font-bold text-sky-800 text-sm mb-1">${item.title}</h4>
+                <p class="font-mono text-emerald-700 font-bold mb-2">Orden de magnitud: ${item.val}</p>
+                <p>${item.desc}</p>
+            `;
+            renderMath();
+        }
+
+        function calcLogaritmo() {
+            const b = parseFloat(document.getElementById('log-base').value) || 10;
+            const x = parseFloat(document.getElementById('log-arg').value) || 1;
+            const resDiv = document.getElementById('log-result');
+
+            if (b <= 0 || b === 1 || x <= 0) {
+                resDiv.innerHTML = "Base $a > 0, a \\neq 1$ y argumento $m > 0$ obligatorios.";
+                renderMath();
+                return;
+            }
+
+            const val = Math.log(x) / Math.log(b);
+            resDiv.innerHTML = `
+                <p><strong>Expresión:</strong> $\\log_{${b}}(${x}) = z \\iff ${b}^z = ${x}$</p>
+                <p><strong>Aplicando Cambio de Base:</strong> $\\frac{\\ln(${x})}{\\ln(${b})} = \\frac{${Math.log(x).toFixed(4)}}{${Math.log(b).toFixed(4)}}$</p>
+                <p class="text-rose-700 font-bold mt-2"><strong>Resultado Exacto / Aproximado:</strong> $z \\approx ${val.toFixed(5)}$</p>
+            `;
+            renderMath();
+        }
+
+        function drawLogGraph() {
+            const canvas = document.getElementById('logCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const width = rect.width;
+            const height = rect.height;
+            const base = parseFloat(document.getElementById('log-graph-base').value) || 2.0;
+            const zoom = parseFloat(document.getElementById('log-zoom-slider')?.value) || 1.0;
+
+            document.getElementById('log-graph-val').innerText = base.toFixed(1);
+            if (document.getElementById('log-zoom-val')) {
+                document.getElementById('log-zoom-val').innerText = zoom.toFixed(1) + 'x';
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            const scaleX = (width / 10) * zoom;
+            const scaleY = (height / 10) * zoom;
+            const originX = width * 0.35;
+            const originY = height * 0.65;
+
+            // Grid background
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let x = originX % scaleX; x < width; x += scaleX) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+            }
+            for (let y = originY % scaleY; y < height; y += scaleY) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+            }
+
+            // Axis
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, originY); ctx.lineTo(width, originY);
+            ctx.moveTo(originX, 0); ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // Line y = x (Symmetry line)
+            ctx.strokeStyle = '#94a3b8';
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(originX - 100 * scaleX, originY + 100 * scaleY);
+            ctx.lineTo(originX + 100 * scaleX, originY - 100 * scaleY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 1. Exponential Curve y = a^x
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            let firstExp = true;
+            for (let px = 0; px <= width; px += 1) {
+                const x = (px - originX) / scaleX;
+                const y = Math.pow(base, x);
+                const py = originY - (y * scaleY);
+                if (py >= -50 && py <= height + 50) {
+                    if (firstExp) { ctx.moveTo(px, py); firstExp = false; }
+                    else { ctx.lineTo(px, py); }
+                }
+            }
+            ctx.stroke();
+
+            // 2. Logarithmic Curve y = log_b(x)
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            let firstLog = true;
+            for (let px = originX + 1; px <= width; px += 1) {
+                const x = (px - originX) / scaleX;
+                if (x <= 0) continue;
+                const y = Math.log(x) / Math.log(base);
+                const py = originY - (y * scaleY);
+                if (py >= -50 && py <= height + 50) {
+                    if (firstLog) { ctx.moveTo(px, py); firstLog = false; }
+                    else { ctx.lineTo(px, py); }
+                }
+            }
+            ctx.stroke();
+
+            // Key Points
+            const pLogX = originX + (1 * scaleX);
+            const pLogY = originY;
+            if (pLogX <= width) {
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath(); ctx.arc(pLogX, pLogY, 4, 0, Math.PI * 2); ctx.fill();
+                ctx.fillText('(1, 0)', pLogX + 4, pLogY + 14);
+            }
+
+            const pExpX = originX;
+            const pExpY = originY - (1 * scaleY);
+            if (pExpY >= 0) {
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath(); ctx.arc(pExpX, pExpY, 4, 0, Math.PI * 2); ctx.fill();
+                ctx.fillText('(0, 1)', pExpX - 32, pExpY - 4);
+            }
+
+            // Legend overlay
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+            ctx.fillRect(10, 10, 170, 70);
+            ctx.strokeStyle = '#334155';
+            ctx.strokeRect(10, 10, 170, 70);
+
+            ctx.font = '11px Inter, sans-serif';
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('— y = a^x (Exponencial)', 18, 28);
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillText('— y = log_a(x) (Logarítmica)', 18, 46);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('--- y = x (Eje simetría)', 18, 64);
+        }
+
+        const sampleExercises = [
+            // Categoría 1: Potencias de Exponente Entero y Racional (Nivel 4º ESO)
+            { cat: 'cat-pot', title: 'Ej 1: Sacar factor común: $2^{19} + 2^{20}$', sol: '$2^{19}(1+2) = 3 \\cdot 2^{19}$' },
+            { cat: 'cat-pot', title: 'Ej 2: Simplifica dejando exponente único: $\\frac{2^2 \\cdot (2^3 : 2^4)^{-8} : 2^3}{2^3 \\cdot (2^3)^3}$', sol: '$2^{-5} = \\frac{1}{32}$' },
+            { cat: 'cat-pot', title: 'Ej 3: Descompón bases y simplifica: $\\frac{12^5}{18^4}$', sol: '$\\frac{(2^2 \\cdot 3)^5}{(2 \\cdot 3^2)^4} = \\frac{2^{10} \\cdot 3^5}{2^4 \\cdot 3^8} = \\frac{2^6}{3^3} = \\frac{64}{27}$' },
+            { cat: 'cat-pot', title: 'Ej 4: Opera con potencias de base fraccionaria: $[((-5/3)^{-2})^{-1}]^3$', sol: '$(-5/3)^6 = \\frac{15625}{729}$' },
+            { cat: 'cat-pot', title: 'Ej 5: Sacar factor común y simplifica: $\\frac{2^{22}}{2^{20} + 4^{10}}$', sol: '$\\frac{2^{22}}{2^{20} + (2^2)^{10}} = \\frac{2^{22}}{2 \\cdot 2^{20}} = \\frac{2^{22}}{2^{21}} = 2$' },
+            { cat: 'cat-pot', title: 'Ej 6: Simplifica la expresión algebraica: $\\frac{(6a^{-3}b^2)^{-3}}{(2ab)^{-4}}$', sol: '$\\frac{6^{-3} a^9 b^{-6}}{2^{-4} a^{-4} b^{-4}} = \\frac{2^4 a^{13}}{216 b^2} = \\frac{2 a^{13}}{27 b^2}$' },
+            { cat: 'cat-pot', title: 'Ej 7: Expresa en potencia única de exponente positivo: $\\frac{5^3}{(5^{-2})^3 \\cdot 5^{-1}}$', sol: '$5^{3 - (-6) - (-1)} = 5^{10}$' },
+            { cat: 'cat-pot', title: 'Ej 8: Calcula el valor exacto: $(-3)^{-2} \\cdot 2^3 \\cdot (-2/3)^{-3}$', sol: '$\\frac{1}{9} \\cdot 8 \\cdot \\left(-\\frac{27}{8}\\right) = -3$' },
+            { cat: 'cat-pot', title: 'Ej 9: Simplifica combinando potencias: $\\frac{15^2 \\cdot 5^{-2} \\cdot 5^3 \\cdot 45^2}{(5^3)^2 \\cdot 27 \\cdot 3^{-2}}$', sol: '$3^2 = 9$' },
+            { cat: 'cat-pot', title: 'Ej 10: Simplifica dejando exponentes positivos: $\\frac{a^2 \\cdot a^{-2} \\cdot a^3}{a^4 \\cdot a^{-5}}$', sol: '$a^{3 - (-1)} = a^4$' },
+
+            // Categoría 2: Radicales y Operaciones
+            { cat: 'cat-rad', title: 'Ej 11: Suma descomponiendo radicandos: $3\\sqrt{18} + 5\\sqrt{50} - 2\\sqrt{8} - \\sqrt{98}$', sol: '$9\\sqrt{2} + 25\\sqrt{2} - 4\\sqrt{2} - 7\\sqrt{2} = 23\\sqrt{2}$' },
+            { cat: 'cat-rad', title: 'Ej 12: Extrae el máximo de factores: $\\sqrt[3]{81a^3b^5c^7}$', sol: '$3abc^2 \\sqrt[3]{3b^2c}$' },
+            { cat: 'cat-rad', title: 'Ej 13: Multiplica reduciendo a índice común: $\\sqrt[3]{2} \\cdot \\sqrt[4]{8} \\cdot \\sqrt[6]{32}$', sol: '$\\sqrt[12]{2^4 \\cdot 2^9 \\cdot 2^{10}} = \\sqrt[12]{2^{23}} = 2\\sqrt[12]{2^{11}}$' },
+            { cat: 'cat-rad', title: 'Ej 14: Divide reduciendo a índice común: $\\frac{\\sqrt[3]{4} \\cdot \\sqrt{3}}{\\sqrt[6]{12}}$', sol: '$\\sqrt[6]{\\frac{4^2 \\cdot 3^3}{12}} = \\sqrt[6]{36} = \\sqrt[3]{6}$' },
+            { cat: 'cat-rad', title: 'Ej 15: Raíces anidadas: $\\sqrt{2\\sqrt{2\\sqrt{2}}}$', sol: '$2^{1/2 + 1/4 + 1/8} = 2^{7/8} = \\sqrt[8]{128}$' },
+            { cat: 'cat-rad', title: 'Ej 16: Productos notables con radicales: $(2\\sqrt{3} + 3\\sqrt{2})(2\\sqrt{3} - 3\\sqrt{2})$', sol: '$(2\\sqrt{3})^2 - (3\\sqrt{2})^2 = 12 - 18 = -6$' },
+            { cat: 'cat-rad', title: 'Ej 17: Cuadrado de un binomio: $(3\\sqrt{2} - 2\\sqrt{3})^2$', sol: '$18 - 12\\sqrt{6} + 12 = 30 - 12\\sqrt{6}$' },
+            { cat: 'cat-rad', title: 'Ej 18: Suma de radicales fraccionarios: $\\sqrt{\\frac{7}{64}} + \\sqrt{\\frac{7}{4}} - \\sqrt{\\frac{28}{9}}$', sol: '$\\frac{\\sqrt{7}}{8} + \\frac{\\sqrt{7}}{2} - \\frac{2\\sqrt{7}}{3} = -\\frac{\\sqrt{7}}{24}$' },
+            { cat: 'cat-rad', title: 'Ej 19: Simplifica exponentes fraccionarios: $\\frac{\\sqrt[4]{a^{10}}}{\\sqrt{a^3}} \\cdot \\sqrt[6]{\\frac{1}{a^3}}$', sol: '$a^{5/2 - 3/2 - 1/2} = a^{1/2} = \\sqrt{a}$' },
+            { cat: 'cat-rad', title: 'Ej 20: Introduce factores en el radical: $2a \\sqrt{\\frac{3c}{2a}}$', sol: '$\\sqrt{4a^2 \\cdot \\frac{3c}{2a}} = \\sqrt{6ac}$' },
+
+            // Categoría 3: Racionalización de Denominadores
+            { cat: 'cat-rac', title: 'Ej 21: Racionaliza caso monomio: $\\frac{12}{\\sqrt{8}}$', sol: '$\\frac{12}{2\\sqrt{2}} = \\frac{6\\sqrt{2}}{2} = 3\\sqrt{2}$' },
+            { cat: 'cat-rac', title: 'Ej 22: Racionaliza índice $n$: $\\frac{10}{3\\sqrt[4]{125}}$', sol: '$\\frac{10 \\cdot \\sqrt[4]{5}}{3 \\cdot 5} = \\frac{2\\sqrt[4]{5}}{3}$' },
+            { cat: 'cat-rac', title: 'Ej 23: Racionaliza por conjugado: $\\frac{9}{\\sqrt{7}-\\sqrt{3}}$', sol: '$\\frac{9(\\sqrt{7}+\\sqrt{3})}{7-3} = \\frac{9(\\sqrt{7}+\\sqrt{3})}{4}$' },
+            { cat: 'cat-rac', title: 'Ej 24: Racionaliza con binomio en numerador: $\\frac{\\sqrt{3}+1}{\\sqrt{3}-1}$', sol: '$\\frac{(\\sqrt{3}+1)^2}{3-1} = \\frac{4+2\\sqrt{3}}{2} = 2+\\sqrt{3}$' },
+            { cat: 'cat-rac', title: 'Ej 25: Racionaliza conjugado con coeficientes: $\\frac{5-7\\sqrt{3}}{1+\\sqrt{3}}$', sol: '$\\frac{(5-7\\sqrt{3})(1-\\sqrt{3})}{1-3} = -13 + 6\\sqrt{3}$' },
+            { cat: 'cat-rac', title: 'Ej 26: Opera racionalizando previamente: $\\frac{5-\\sqrt{2}}{2-\\sqrt{2}} - \\frac{1}{\\sqrt{2}}$', sol: '$\\frac{(5-\\sqrt{2})(2+\\sqrt{2})}{2} - \\frac{\\sqrt{2}}{2} = 4 + \\sqrt{2}$' },
+            { cat: 'cat-rac', title: 'Ej 27: Racionalizar expresión algebraica: $\\frac{x}{\\sqrt{x}} + \\frac{x}{\\sqrt[3]{x^2}}$', sol: '$\\sqrt{x} + \\sqrt[3]{x}$' },
+            { cat: 'cat-rac', title: 'Ej 28: Racionaliza producto binomio: $\\frac{3\\sqrt{3}+2\\sqrt{2}}{\\sqrt{3}+\\sqrt{2}}$', sol: '$(3\\sqrt{3}+2\\sqrt{2})(\\sqrt{3}-\\sqrt{2}) = 5 - \\sqrt{6}$' },
+            { cat: 'cat-rac', title: 'Ej 29: Racionaliza denominador con variable: $\\frac{1}{x+\\sqrt{x^2-1}}$', sol: '$\\frac{x - \\sqrt{x^2-1}}{x^2 - (x^2-1)} = x - \\sqrt{x^2-1}$' },
+            { cat: 'cat-rac', title: 'Ej 30: Resta racionalizada: $\\frac{1}{\\sqrt{3}+2} - \\frac{4\\sqrt{3}}{5-\\sqrt{3}}$', sol: '$(2-\\sqrt{3}) - \\frac{2\\sqrt{3}(5+\\sqrt{3})}{11} = \\frac{16 - 21\\sqrt{3}}{11}$' },
+
+            // Categoría 4: Notación Científica
+            { cat: 'cat-nc', title: 'Ej 31: Opera con distinta potencia: $\\frac{3 \\cdot 10^{-5} + 7 \\cdot 10^{-4}}{10^6 - 5 \\cdot 10^5}$', sol: '$\\frac{7.3 \\cdot 10^{-4}}{5 \\cdot 10^5} = 1.46 \\times 10^{-9}$' },
+            { cat: 'cat-nc', title: 'Ej 32: Potencia de notación científica: $(4.3 \\cdot 10^3 - 7.2 \\cdot 10^5)^2$', sol: '$(-7.157 \\cdot 10^5)^2 = 5.122 \\times 10^{11}$' },
+            { cat: 'cat-nc', title: 'Ej 33: Operación combinada: $\\frac{7.35 \\cdot 10^4}{5 \\cdot 10^{-3}} + 3.2 \\cdot 10^7$', sol: '$1.47 \\cdot 10^7 + 3.2 \\cdot 10^7 = 4.67 \\times 10^7$' },
+            { cat: 'cat-nc', title: 'Ej 34: Cociente en N.C.: $\\frac{(3.2 \\cdot 10^{-3})(4 \\cdot 10^5)}{2 \\cdot 10^{-8}}$', sol: '$\\frac{12.8 \\cdot 10^2}{2 \\cdot 10^{-8}} = 6.4 \\times 10^{10}$' },
+            { cat: 'cat-nc', title: 'Ej 35: Raíz cuadrada en N.C.: $\\sqrt{81 \\cdot 10^{-6}}$', sol: '$9.0 \\times 10^{-3}$' },
+            { cat: 'cat-nc', title: 'Ej 36: Operación de magnitudes macro: $(1.2 \\cdot 10^{12}) \\cdot (3.5 \\cdot 10^{-4}) : (4 \\cdot 10^3)$', sol: '$\\frac{4.2 \\cdot 10^8}{4 \\cdot 10^3} = 1.05 \\times 10^5$' },
+            { cat: 'cat-nc', title: 'Ej 37: Suma con potencias negativas: $4.6 \\cdot 10^{-8} + 5.4 \\cdot 10^{-8} - 3 \\cdot 10^{-9}$', sol: '$(10 \\cdot 10^{-8}) - 0.3 \\cdot 10^{-8} = 9.7 \\times 10^{-8}$' },
+            { cat: 'cat-nc', title: 'Ej 38: Cociente con exponente negativo en denominador: $\\frac{8.4 \\cdot 10^9}{2.1 \\cdot 10^{-5}}$', sol: '$4.0 \\times 10^{14}$' },
+            { cat: 'cat-nc', title: 'Ej 39: Expresar en notación científica estándar: $0.000000000009207$', sol: '$9.207 \\times 10^{-12}$' },
+            { cat: 'cat-nc', title: 'Ej 40: Cuadrado en N.C.: $(2.5 \\cdot 10^{-6})^2$', sol: '$6.25 \\times 10^{-12}$' },
+
+            // Categoría 5: Logaritmos & Propiedades Algebraicas
+            { cat: 'cat-log', title: 'Ej 41: Evalúa por definición: $\\log_2 64 + \\log_2(1/4) - \\log_3 9 - \\log_2(\\sqrt{2})$', sol: '$6 + (-2) - 2 - 0.5 = 1.5 = \\frac{3}{2}$' },
+            { cat: 'cat-log', title: 'Ej 42: Desarrolla aplicando propiedades: $\\ln \\sqrt[5]{\\frac{4x^2}{e^3}}$', sol: '$\\frac{1}{5}(\\ln 4 + 2\\ln x - 3)$' },
+            { cat: 'cat-log', title: 'Ej 43: Agrupa en un único logaritmo: $3\\ln 2 + \\frac{1}{3}\\ln 8 - \\frac{1}{2}\\ln 25$', sol: '$\\ln\\left(\\frac{2^3 \\cdot 2}{5}\\right) = \\ln\\left(\\frac{16}{5}\\right)$' },
+            { cat: 'cat-log', title: 'Ej 44: Halla $x$ si $\\log x = 3\\log 2 - 2\\log 3$', sol: '$\\log x = \\log(8/9) \\implies x = \\frac{8}{9}$' },
+            { cat: 'cat-log', title: 'Ej 45: Si $\\log 2 \\approx 0.301$, halla $\\log 0.0125$', sol: '$\\log(1/80) = -(3\\log 2 + 1) = -1.903$' },
+            { cat: 'cat-log', title: 'Ej 46: Resuelve la ecuación exponencial: $3^{1/x} = 9$', sol: '$3^{1/x} = 3^2 \\implies 1/x = 2 \\implies x = \\frac{1}{2}$' },
+            { cat: 'cat-log', title: 'Ej 47: Halla la base $a$ si $\\log_a 0.125 = 3$', sol: '$a^3 = \\frac{1}{8} \\implies a = \\frac{1}{2}$' },
+            { cat: 'cat-log', title: 'Ej 48: Calcula mediante definición: $\\log_{25}\\left(\\frac{1}{\\sqrt[5]{5}}\\right)$', sol: '$25^x = 5^{-1/5} \\implies 5^{2x} = 5^{-1/5} \\implies x = -\\frac{1}{10}$' },
+            { cat: 'cat-log', title: 'Ej 49: Halla la base $a$ si $\\log_a 0.001 = -3$', sol: '$a^{-3} = 10^{-3} \\implies a = 10$' },
+            { cat: 'cat-log', title: 'Ej 50: Expresa como logaritmo único: $2 - \\log D - 2\\log A + 3\\log B$', sol: '$\\log\\left(\\frac{100 \\cdot B^3}{D \\cdot A^2}\\right)$' },
+
+            // Categoría 6: Aplicaciones Contextualizadas a la Vida Real
+            { cat: 'cat-real', title: 'Ej 51 (Sismología - Escala Richter): La magnitud sísmica es $M = \\log_{10}(A/A_0)$. Si en un terremoto la amplitud $A$ es $10\\,000$ veces la de referencia $A_0$, ¿cuál es su magnitud $M$?', sol: '$M = \\log_{10}(10^4) = 4\\text{ grados en la escala Richter}$' },
+            { cat: 'cat-real', title: 'Ej 52 (Finanzas - Interés Compuesto): Un capital inicial $C_0 = 10\\,000\\text{ €}$ al $5\\%$ anual alcanza $C_f = C_0 \\cdot (1.05)^t$. Calcula el capital acumulado tras $t = 3\\text{ años}$.', sol: '$C_f = 10000 \\cdot (1.05)^3 = 10000 \\cdot 1.157625 = 11\\,576.25\\text{ €}$' },
+            { cat: 'cat-real', title: 'Ej 53 (Física de Láseres): Un fotón tarda $3.3 \\times 10^{-9}\\text{ s}$ en recorrer $1\\text{ m}$. ¿Cuánto tiempo en notación científica requiere para recorrer $1.5 \\times 10^3\\text{ m}$?', sol: '$t = (3.3 \\times 10^{-9}) \\cdot (1.5 \\times 10^3) = 4.95 \\times 10^{-6}\\text{ segundos}$' },
+            { cat: 'cat-real', title: 'Ej 54 (Microbiología - Crecimiento): La población de un cultivo es $N(t) = 500 \\cdot 3^t$ bacterias. ¿Cuántas horas $t$ deben transcurrir para llegar a $40\\,500$ bacterias?', sol: '$500 \\cdot 3^t = 40500 \\implies 3^t = 81 = 3^4 \\implies t = 4\\text{ horas}$' },
+            { cat: 'cat-real', title: 'Ej 55 (Geometría Espacial): En un habitáculo cúbico de arista $a = \\sqrt{12}\\text{ m}$, una viga diagonal mide $D = a\\sqrt{3}$. Halla la longitud exacta e irreducible de dicha viga.', sol: '$D = \\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{36} = 6\\text{ metros}$' },
+            { cat: 'cat-real', title: 'Ej 56 (Arqueología - Carbono-14): La masa remanente es $M(t) = M_0 \\cdot 2^{-t/5730}$. Si un fósil conserva solo la cuarta parte ($\frac{1}{4}$) de su masa inicial $M_0$, ¿cuántos años tiene?', sol: '$2^{-t/5730} = 2^{-2} \\implies \\frac{t}{5730} = 2 \\implies t = 11\\,460\\text{ años}$' }
+        ];
+
+        function renderExercises() {
+            const container = document.getElementById('exercise-container');
+            if (!container) return;
+            container.innerHTML = sampleExercises.map((ex, i) => `
+                <div class="ex-card ${ex.cat} bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col justify-between shadow-sm">
+                    <div>
+                        <span class="text-xs font-bold text-sky-700 block mb-1">Ejercicio ${i+1}</span>
+                        <p class="text-xs text-slate-900 font-medium">${ex.title}</p>
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-slate-200 flex justify-between items-center">
+                        <button onclick="toggleSolution('prop-sol-${i}')" class="text-xs text-slate-600 hover:text-sky-700 transition flex items-center gap-1 font-semibold">
+                            <i class="fa-solid fa-eye"></i> Ver Solución
+                        </button>
+                        <div id="prop-sol-${i}" class="hidden text-xs font-mono-math text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
+                            ${ex.sol}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            renderMath();
+        }
+
+        function filterCategory(catClass) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.replace('bg-sky-600', 'bg-slate-100'));
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.replace('text-white', 'text-slate-700'));
+            
+            event.target.classList.replace('bg-slate-100', 'bg-sky-600');
+            event.target.classList.replace('text-slate-700', 'text-white');
+
+            const cards = document.querySelectorAll('.ex-card');
+            cards.forEach(card => {
+                if (catClass === 'cat-all' || card.classList.contains(catClass)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            renderMath();
+        }
+
+        function switchEjerciciosBloque(bloque) {
+            const b1 = document.getElementById('ejercicios-bloque-1');
+            const b2 = document.getElementById('ejercicios-bloque-2');
+            const btn1 = document.getElementById('btn-bloque-1');
+            const btn2 = document.getElementById('btn-bloque-2');
+
+            if (bloque === 'bloque1') {
+                if (b1) b1.classList.remove('hidden');
+                if (b2) b2.classList.add('hidden');
+                if (btn1) {
+                    btn1.className = "bloque-tab-btn active bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center gap-2";
+                }
+                if (btn2) {
+                    btn2.className = "bloque-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs border border-slate-300 transition flex items-center gap-2";
+                }
+            } else {
+                if (b1) b1.classList.add('hidden');
+                if (b2) b2.classList.remove('hidden');
+                if (btn1) {
+                    btn1.className = "bloque-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs border border-slate-300 transition flex items-center gap-2";
+                }
+                if (btn2) {
+                    btn2.className = "bloque-tab-btn active bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center gap-2";
+                }
+            }
+            renderMath();
+        }
+
+        function evaluateQuiz() {
+            const answers = { q1: 'B', q2: 'A', q3: 'B', q4: 'B', q5: 'A' };
+            let score = 0;
+            const form = document.getElementById('quiz-form');
+            const breakdown = [];
+
+            for (let q in answers) {
+                const selected = form.querySelector(`input[name="${q}"]:checked`);
+                const isCorrect = selected && selected.value === answers[q];
+                if (isCorrect) score++;
+                breakdown.push(`
+                    <div class="flex items-center justify-between p-2.5 rounded-lg ${isCorrect ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+                        <span class="font-bold uppercase">${q}</span>
+                        <span>Tu respuesta: ${selected ? selected.value : 'Sin responder'} | Correcta: ${answers[q]}</span>
+                    </div>
+                `);
+            }
+
+            const pct = (score / 5) * 100;
+            const resultsDiv = document.getElementById('quiz-results');
+            const badge = document.getElementById('quiz-score-badge');
+            const title = document.getElementById('quiz-feedback-title');
+            const msg = document.getElementById('quiz-feedback-msg');
+            const bdDiv = document.getElementById('quiz-breakdown');
+
+            resultsDiv.classList.remove('hidden');
+            badge.innerText = `${pct}% de Acierto (${score}/5)`;
+
+            if (pct >= 80) {
+                badge.className = "inline-block px-4 py-2 rounded-full text-lg font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300";
+                title.innerText = "¡Excelente Trabajo! Dominio Sobresaliente";
+                msg.innerText = "Has demostrado una comprensión sólida de las propiedades de potencias, radicales, racionalización y logaritmos de 4º ESO.";
+            } else {
+                badge.className = "inline-block px-4 py-2 rounded-full text-lg font-extrabold bg-amber-100 text-amber-800 border border-amber-300";
+                title.innerText = "Buen intento, requiere repasar algunos conceptos";
+                msg.innerText = "Revisa las fichas teóricas de la plataforma y practica con las herramientas interactivas antes de repetir el examen.";
+            }
+
+            bdDiv.innerHTML = breakdown.join('');
+            renderMath();
+        }
+
+        // Initialize execution when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            renderExercises();
+            drawExponentialGraph();
+            drawTeodoroSpiral();
+            drawLogGraph();
+            renderMath();
+        });
+
+        window.onload = function() {
+            renderMath();
+        };
+    </script>
+</body>
+</html>

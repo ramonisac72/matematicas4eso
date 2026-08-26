@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas - 4.º ESO | Colegio San Gabriel (Zuera)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        sgBlue: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed selection:bg-sgBlue-500 selection:text-white min-h-screen flex flex-col justify-between">
+
+    <!-- Sticky Header / Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center gap-4">
+            
+            <!-- Logo & School Branding -->
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-1 rounded-lg border border-slate-100 shadow-sm flex items-center justify-center">
+                    <!-- Placeholder logo, matches previous setup -->
+                    <div class="w-12 h-12 rounded-lg bg-sgBlue-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 leading-tight">Colegio San Gabriel</h1>
+                    <p class="text-xs font-semibold text-sgBlue-700 tracking-wider uppercase">Zuera | Departamento de Matemáticas</p>
+                </div>
+            </div>
+
+            <!-- Header Nav -->
+            <nav class="flex flex-wrap gap-2 text-sm font-medium">
+                <a href="#curriculo" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">Temario Oficial</a>
+                <a href="#recursos" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 transition">Recursos</a>
+                <span class="px-3 py-1.5 rounded-lg bg-sgBlue-50 text-sgBlue-700 font-semibold border border-sgBlue-200">
+                    <i class="fa-solid fa-book-open mr-1"></i> Curso 4.º ESO
+                </span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 flex-grow">
+
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-sgBlue-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl relative overflow-hidden">
+            <!-- Decorative background element -->
+            <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white/5 font-mono text-9xl pointer-events-none select-none">
+                <i class="fa-solid fa-square-root-variable"></i>
+            </div>
+            
+            <div class="max-w-3xl relative z-10 space-y-4">
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Matemáticas <span class="text-sgBlue-500">4.º ESO</span></h2>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Programa oficial interactivo estructurado en 11 unidades didácticas. Explora la teoría, utiliza simuladores dinámicos y domina los conceptos mediante la resolución de problemas paso a paso.
+                </p>
+
+                <!-- Search Bar -->
+                <div class="pt-4">
+                    <div class="relative w-full shadow-lg rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-sgBlue-500 transition-all">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                        </div>
+                        <input id="searchInput" type="text" placeholder="Buscar por tema o concepto (ej. Fracciones, Ecuaciones, Geometría, Probabilidad)..." onkeyup="filterUnits()" class="w-full pl-11 pr-4 py-4 bg-white text-slate-900 text-sm focus:outline-none border-none placeholder-slate-400">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Curriculum / 11 Units Grid -->
+        <section id="curriculo" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">Temario del Curso (11 Unidades)</h3>
+                    <p class="text-slate-600 text-sm mt-1">Selecciona la unidad para acceder a los contenidos interactivos, simuladores y batería de ejercicios.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-500 bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Disponible</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> En desarrollo</span>
+                </div>
+            </div>
+
+            <!-- Units Grid -->
+            <div id="unitsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Tema 1: Números reales (Disponible - Creado previamente) -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-sgBlue-300 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-pointer" onclick="window.location.href='tema1_numeros_reales.html'" data-keywords="numeros reales racionales irracionales intervalos entornos recta fraccion generatriz aproximaciones errores">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200 group-hover:bg-sgBlue-50 group-hover:text-sgBlue-700 transition">Tema 1</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Disponible
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-sgBlue-600 transition-colors">U1. Números reales</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Conjuntos numéricos, fracción generatriz, aproximaciones y errores. Intervalos, entornos y su representación exacta en la recta real.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400 group-hover:text-sgBlue-500 transition-colors"><i class="fa-solid fa-circle-play mr-1"></i> 3 Interactivos</span>
+                        <a href="numeros_reales_4_eso_sg.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-hover:bg-sgBlue-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tema 2: Potencias y raíces (Disponible - Creado previamente) -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-sgBlue-300 transition-all duration-300 flex flex-col justify-between space-y-4 group cursor-pointer" onclick="window.location.href='tema2_potencias_raices.html'" data-keywords="potencias raices radicales exponente racionalizacion notacion cientifica logaritmos">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200 group-hover:bg-sgBlue-50 group-hover:text-sgBlue-700 transition">Tema 2</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-semibold rounded-full shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Disponible
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-sgBlue-600 transition-colors">U2. Potencias y raíces</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Leyes de los exponentes, operaciones con radicales, racionalización de denominadores, notación científica y logaritmos.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400 group-hover:text-sgBlue-500 transition-colors"><i class="fa-solid fa-circle-play mr-1"></i> Calculadoras paso a paso</span>
+                        <a href="potencias_y_raices_4eso_sg.html" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 group-hover:bg-sgBlue-600 group-hover:text-white transition-all">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tema 3: Expresiones algebraicas. Polinomios -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="expresiones algebraicas polinomios monomios ruffini factorizacion raices identidades notables fracciones algebraicas">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 3</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U3. Expresiones algebraicas. Polinomios</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Operaciones con polinomios, Regla de Ruffini, Teorema del Resto, factorización, raíces e identidades notables. Fracciones algebraicas.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 4: Ecuaciones y sistemas de ecuaciones -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="ecuaciones sistemas grado segundo bicaudradas irracionales racionales exponenciales logaritmicas gauss sustitucion igualacion reduccion">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 4</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U4. Ecuaciones y sistemas de ecuaciones</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Ecuaciones de 1º y 2º grado, bicuadradas, irracionales, exponenciales y logarítmicas. Sistemas lineales y no lineales.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 5: Inecuaciones -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="inecuaciones desigualdades primer segundo grado racionales sistemas intervalos solucion grafica">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 5</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U5. Inecuaciones</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Inecuaciones de primer y segundo grado. Inecuaciones racionales. Sistemas de inecuaciones con una y dos incógnitas. Representación gráfica.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 6: Trigonometría -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="trigonometria angulos radianes seno coseno tangente razones trigonometricas resolucion triangulos rectangulos pitagoras">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 6</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U6. Trigonometría</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Medida de ángulos. Razones trigonométricas en triángulos rectángulos y en la circunferencia goniométrica. Relaciones fundamentales y resolución de triángulos.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 7: Longitudes, áreas y volúmenes -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="geometria longitudes areas volumenes perimetros figuras planas cuerpos geometricos poliedros esferas cilindros conos semejanza thales">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 7</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U7. Longitudes, áreas y volúmenes</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Geometría métrica. Teorema de Tales y Pitágoras. Áreas de figuras planas. Área y volumen de cuerpos geométricos: poliedros y cuerpos de revolución.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 8: Geometría analítica en el plano -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="geometria analitica vectores plano coordenadas modulo rectas ecuaciones vectorial parametrica continua general explicita paralela perpendicular">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 8</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U8. Geometría analítica en el plano</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Vectores en el plano: operaciones y módulo. Ecuaciones de la recta (vectorial, continua, general, explícita). Posiciones relativas y distancias.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 9: Funciones -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="funciones dominio recorrido simetria periodicidad crecimiento maximos minimos continuidad tendencias asintotas">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 9</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U9. Funciones</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Concepto de función. Características globales: dominio, recorrido, simetría, continuidad, crecimiento, extremos locales y comportamiento asintótico.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 10: Funciones elementales -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="funciones elementales lineales cuadraticas parabolas racionales hiperbolas exponenciales logaritmicas traslaciones trozos">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 10</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U10. Funciones elementales</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Estudio y representación de funciones lineales, cuadráticas (parábolas), racionales (hipérbolas), exponenciales, logarítmicas y funciones definidas a trozos.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tema 11: Estadística y probabilidad -->
+                <div class="unit-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-300 transition-all duration-300 flex flex-col justify-between space-y-4 group" data-keywords="estadistica probabilidad variables unidimensional graficos parametros centralizacion dispersion sucesos laplace combinatoria diagramas arbol">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-bold rounded-md uppercase border border-slate-200">Tema 11</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En desarrollo
+                            </span>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 group-hover:text-amber-600 transition-colors">U11. Estadística y probabilidad</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Estadística unidimensional: tablas, gráficos y parámetros de centralización/dispersión. Probabilidad: Regla de Laplace, sucesos compuestos y combinatoria.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-400"><i class="fa-solid fa-wrench mr-1"></i> Próximamente</span>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Student Resources -->
+        <section id="recursos" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-6">
+            <div class="border-b border-slate-200 pb-4">
+                <h3 class="text-2xl font-bold text-slate-900"><i class="fa-solid fa-toolbox text-sgBlue-600 mr-2"></i>Caja de Herramientas del Estudiante</h3>
+                <p class="text-slate-600 text-sm mt-1">Recursos transversales para apoyar tu estudio en todas las unidades de matemáticas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Resource 1 -->
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sgBlue-300 hover:bg-sgBlue-50 transition-colors cursor-pointer group space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-sgBlue-100 text-sgBlue-700 flex items-center justify-center text-lg group-hover:bg-sgBlue-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm">Formulario Oficial</h4>
+                    <p class="text-xs text-slate-600">Resumen con todas las fórmulas de álgebra, geometría, funciones y probabilidad de 4º ESO.</p>
+                </div>
+
+                <!-- Resource 2 -->
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 transition-colors cursor-pointer group space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm">Graficador de Funciones</h4>
+                    <p class="text-xs text-slate-600">Herramienta interactiva para representar gráficamente ecuaciones y analizar sus propiedades.</p>
+                </div>
+
+                <!-- Resource 3 -->
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-purple-300 hover:bg-purple-50 transition-colors cursor-pointer group space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-lg group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm">Calculadora Científica</h4>
+                    <p class="text-xs text-slate-600">Calculadora web integrada con soporte para notación científica, fracciones y trigonometría.</p>
+                </div>
+
+                <!-- Resource 4 -->
+                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-300 hover:bg-amber-50 transition-colors cursor-pointer group space-y-3">
+                    <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-lg group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-book-journal-whills"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm">Criterios de Evaluación</h4>
+                    <p class="text-xs text-slate-600">Documento informativo con la ponderación de exámenes, entregas y actitud en la asignatura.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded bg-slate-800 flex items-center justify-center text-slate-300">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="block font-bold text-slate-200 text-sm">Colegio Bilingüe San Gabriel</span>
+                    <span class="block text-xs">Zuera, Zaragoza</span>
+                </div>
+            </div>
+            <div class="text-center md:text-right text-xs space-y-1">
+                <p>Departamento de Matemáticas | 4.º Educación Secundaria Obligatoria (ESO)</p>
+                <p class="text-slate-500">Diseñado para el aprendizaje activo mediante aplicaciones web interactivas.</p>
+                <p class="text-slate-600 pt-2">&copy; 2026 Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client-side filtering logic -->
+    <script>
+        function filterUnits() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.unit-card');
+            let foundAny = false;
+
+            cards.forEach(card => {
+                const keywords = card.getAttribute('data-keywords').toLowerCase();
+                const title = card.querySelector('h4').innerText.toLowerCase();
+                const text = card.innerText.toLowerCase();
+
+                const matchesQuery = (query === '' || title.includes(query) || keywords.includes(query) || text.includes(query));
+
+                if (matchesQuery) {
+                    card.style.display = 'flex';
+                    foundAny = true;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Optional: Handle "no results" scenario
+            let noResultsMsg = document.getElementById('noResultsMessage');
+            if (!foundAny && query !== '') {
+                if (!noResultsMsg) {
+                    noResultsMsg = document.createElement('div');
+                    noResultsMsg.id = 'noResultsMessage';
+                    noResultsMsg.className = 'col-span-full py-10 text-center text-slate-500';
+                    noResultsMsg.innerHTML = '<i class="fa-solid fa-magnifying-glass-minus text-3xl mb-3 text-slate-300 block"></i> No se han encontrado temas que coincidan con tu búsqueda.';
+                    document.getElementById('unitsGrid').appendChild(noResultsMsg);
+                }
+            } else if (noResultsMsg) {
+                noResultsMsg.remove();
+            }
+        }
+    </script>
+</body>
+</html>
